@@ -98,15 +98,16 @@ input,textarea{font-family:inherit}
 <span class="bibmini"><span>NO.</span><span>0147</span></span>
 <div class="seg" role="group" aria-label="View as"><sc-for list="{{views}}" as="v" hint-placeholder-count="2"><button type="button" aria-pressed="{{v.on}}" onClick="{{v.pick}}">{{v.label}}</button></sc-for></div>
 </div>
-<h1 class="h1" style="margin-top:22px">[Athlete name]</h1>
-<p class="lead" style="margin-top:6px">Marathoner in [City]. Season 2026&ndash;27.</p>
-<div style="margin-top:28px">
+<h1 class="h1" style="margin-top:22px">{{who.name}}</h1>
+<p class="lead" style="margin-top:6px">{{who.lead}}</p>
+<sc-if value="{{hasApart}}" hint-placeholder-val="{{true}}"><div style="margin-top:28px">
 <div class="stat"><div class="k">WHAT SETS ME APART</div></div>
 <div style="margin-top:10px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px 32px">
 <sc-for list="{{apart}}" as="a" hint-placeholder-count="3"><div style="border-top:1px solid #111111;padding-top:12px"><div style="font-family:'Instrument Serif',serif;font-size:26px;line-height:1.1">{{a.t}}</div><div style="margin-top:6px;color:#3A3A3A;font-size:15px">{{a.d}}</div></div></sc-for>
 </div>
-<div class="muted" style="margin-top:14px">Sounds {{toneText}}</div>
+<sc-if value="{{hasTone}}" hint-placeholder-val="{{true}}"><div class="muted" style="margin-top:14px">Sounds {{toneText}}</div></sc-if>
 </div>
+</sc-if>
 <div style="position:relative;margin-top:40px">
 <svg viewBox="0 0 358 150" role="img" aria-label="Season line: two races done, two goals ahead" style="width:100%;height:auto;display:block;overflow:visible">
 <path d="{{pastArea}}" fill="#F4F4F2"/>
@@ -130,7 +131,7 @@ input,textarea{font-family:inherit}
 <div class="row" style="gap:8px"><span class="dot"></span><span class="gtext" style="font-size:13px;font-weight:600">Open to sponsors &middot; {{sel.weeks}}</span></div>
 <h2 class="h2" style="margin-top:8px">{{sel.title}}</h2>
 <div class="muted" style="margin-top:4px">{{sel.block}}</div>
-<blockquote style="margin:18px 0 0;padding:0 0 0 14px;border-left:2px solid #3D6B52;font-family:'Instrument Serif',serif;font-size:22px;line-height:1.25;color:#111111">&ldquo;{{sel.why}}&rdquo;<span style="display:block;margin-top:6px;font-family:'Hanken Grotesk',system-ui,sans-serif;font-size:12px;font-weight:600;letter-spacing:.04em;color:#8A8A8A">WHY THIS RACE</span></blockquote>
+<sc-if value="{{selHasWhy}}" hint-placeholder-val="{{true}}"><blockquote style="margin:18px 0 0;padding:0 0 0 14px;border-left:2px solid #3D6B52;font-family:'Instrument Serif',serif;font-size:22px;line-height:1.25;color:#111111">&ldquo;{{sel.why}}&rdquo;<span style="display:block;margin-top:6px;font-family:'Hanken Grotesk',system-ui,sans-serif;font-size:12px;font-weight:600;letter-spacing:.04em;color:#8A8A8A">WHY THIS RACE</span></blockquote></sc-if>
 <div style="margin-top:22px;display:flex;flex-wrap:wrap;gap:20px 36px">
 <div class="stat"><div class="k">GOAL</div><div class="v clock">{{sel.goal}}</div></div>
 <div class="stat"><div class="k">RACE DAY</div><div class="v clock">{{sel.dateText}}</div></div>
@@ -147,7 +148,7 @@ input,textarea{font-family:inherit}
 <sc-if value="{{isBiz}}" hint-placeholder-val="{{false}}"><a class="btn" href="{{backHref}}">Make an offer</a><a class="lnk" href="{{msgHref}}">Message</a></sc-if>
 <sc-if value="{{isMe}}" hint-placeholder-val="{{true}}"><a class="btn" href="{{editHref}}">Edit goal</a><a class="lnk" href="{{editHref}}">Add a goal</a></sc-if>
 </div>
-<div class="muted" style="margin-top:12px"><sc-if value="{{isMe}}" hint-placeholder-val="{{true}}"><a href="AppMessages.dc.html?as=athlete" style="text-decoration:underline;text-underline-offset:3px;color:#111111;font-weight:600">{{sel.backers}}</a> See their offers.</sc-if><sc-if value="{{isBiz}}" hint-placeholder-val="{{false}}">{{sel.backers}}</sc-if></div>
+<div class="muted" style="margin-top:12px"><sc-if value="{{meOffers}}" hint-placeholder-val="{{true}}"><a href="AppMessages.dc.html?as=athlete" style="text-decoration:underline;text-underline-offset:3px;color:#111111;font-weight:600">{{sel.backers}}</a> See their offers.</sc-if><sc-if value="{{otherOffers}}" hint-placeholder-val="{{false}}">{{sel.backers}}</sc-if></div>
 </sc-if>
 <sc-if value="{{selDone}}" hint-placeholder-val="{{false}}">
 <div class="row" style="gap:8px"><span class="dot"></span><span class="gtext" style="font-size:13px;font-weight:600">Verified from race results</span></div>
@@ -157,11 +158,13 @@ input,textarea{font-family:inherit}
 </sc-if>
 </div>
 <div>
-<div class="stat"><div class="k">MY STORY SO FAR</div></div>
+<sc-if value="{{hasMoments}}" hint-placeholder-val="{{true}}"><div class="stat"><div class="k">MY STORY SO FAR</div></div>
 <ol style="margin:12px 0 28px;padding:0;list-style:none;position:relative">
 <sc-for list="{{moments}}" as="m" hint-placeholder-count="3"><li style="display:grid;grid-template-columns:56px 1fr;gap:12px;padding:8px 0;align-items:baseline"><span class="clock" style="font-size:15px;color:{{m.c}}">{{m.y}}</span><span style="color:#3A3A3A">{{m.l}}</span></li></sc-for>
 </ol>
+</sc-if>
 <div class="stat"><div class="k">VERIFIED RESULTS</div></div>
+<sc-if value="{{noDone}}" hint-placeholder-val="{{false}}"><p class="muted" style="margin:10px 0 0">No race results yet. Add them in your profile.</p></sc-if>
 <sc-for list="{{doneRows}}" as="d" hint-placeholder-count="2">
 <button type="button" onClick="{{d.pick}}" style="width:100%;display:flex;justify-content:space-between;align-items:baseline;gap:12px;background:none;border:0;border-bottom:1px solid rgba(17,17,17,.1);padding:14px 0;text-align:left;color:#111111;min-height:52px">
 <span><span style="font-weight:600;display:block">{{d.name}}</span><span class="muted">{{d.dateText}}</span></span>
@@ -183,19 +186,58 @@ this.state = { sel: '', view: '' };
 renderVals() {
 const s = this.state;
 const cpRole = (k) => { if (k === 'athlete' || k === 'business') return k; try { const q = new URLSearchParams(window.location.search).get('as'); if (q === 'business' || q === 'athlete') { try { localStorage.setItem('cpRole', q); } catch (e) {} return q; } if (localStorage.getItem('cpRole') === 'business') return 'business'; } catch (e) {} return 'athlete'; };
+// The tester's own profile, saved in this browser by sign-up and the profile builder.
+// Used only when they look at their own page, never when a business is browsing.
+const cpMine = (() => { try { const q = new URLSearchParams(window.location.search); const as = q.get('as') || localStorage.getItem('cpRole') || 'athlete'; if (as === 'business' || q.get('view') === 'business') return null; const p = JSON.parse(localStorage.getItem('cpProfile') || 'null'); const u = JSON.parse(localStorage.getItem('cpUser') || 'null'); if (!p && !u) return null; return { p: p || {}, u: u || {} }; } catch (e) { return null; } })();
 const qp = (k) => { try { return new URLSearchParams(window.location.search).get(k) || ''; } catch (e) { return ''; } };
 const TODAY = '2026-11-09';
 const SEASON0 = '2026-08-01', SEASON1 = '2027-04-30';
-const races = [
+let races = [
 { id: 'r1', name: 'Fall 10K', short: '10K', date: '2026-09-14', dateText: 'Sep 14', dist: 6.2, status: 'done', result: '51:42' },
 { id: 'r2', name: 'City Half Marathon', short: 'Half', date: '2026-10-04', dateText: 'Oct 4', dist: 13.1, status: 'done', result: '1:52:10' },
 { id: 'r3', name: 'City Marathon', short: 'Marathon', date: '2026-11-23', dateText: 'Nov 23', dist: 26.2, status: 'goal', goal: 'Sub-4:00', title: 'Sub-4:00 at City Marathon', block: 'Week 14 of a 16-week build', why: 'My dad ran City Marathon in 1994 in 4:02. I want to beat his time.', evidence: 'A verified 1:52:10 half suggests about 3:55 to 4:05.', share: 'Weekly training videos', backers: '2 businesses have reached out.', stations: ['Weekly training check-in videos', 'Honest gear notes from long runs', 'Race-week story', 'Race-day post with my official result'] },
 { id: 'r4', name: 'Spring Trail 50K', short: '50K', date: '2027-04-10', dateText: 'Apr 10', dist: 31, status: 'goal', goal: 'First ultra', title: 'First ultra at Spring Trail 50K', block: 'Base building starts Dec 1', why: 'I want to find out what is past 26.2.', evidence: 'Longest run so far is 20 miles (athlete-reported).', share: 'Monthly long-run films', backers: 'No offers yet.', stations: ['Monthly long-run films', 'Trail gear notes', 'Race-day story', 'Finish-line post with my official result'] }
 ];
+
+const SPORTW = { Running: 'Runner', Triathlon: 'Triathlete', Cycling: 'Cyclist', Swimming: 'Swimmer', Trail: 'Trail runner', Ultra: 'Ultrarunner' };
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const isoOk = (d) => /^\d{4}-\d{2}-\d{2}$/.test(d || '');
+const dText = (d) => MON[+d.slice(5, 7) - 1] + ' ' + (+d.slice(8, 10));
+const distOf = (n) => { n = (n || '').toLowerCase(); return /50k|ultra|100|50 ?mi/.test(n) ? 31 : /half|13\.1|21k/.test(n) ? 13.1 : /marathon|26\.2|42k/.test(n) ? 26.2 : /10k|10 ?k|6\.2/.test(n) ? 6.2 : /5k|5 ?k|3\.1/.test(n) ? 3.1 : /tri|ironman|70\.3/.test(n) ? 26.2 : 13.1; };
+const SAMPLE_RESULTS = [['City Half Marathon', '2026-10-04', '1:52:10'], ['Fall 10K', '2026-09-14', '51:42'], ['Spring Marathon', '2026-04-20', '4:03:55'], ['Turkey Trot 5K', '2025-11-28', '24:05'], ['Olympic Triathlon', '2026-07-12', '2:41:30']];
+const STATION = { 'Gear reviews': 'Honest gear notes from training', Nutrition: 'What I eat and drink on long days', Coaching: 'What my training plan looks like each week', 'Travel races': 'Race-travel diary', Recovery: 'Recovery routine check-ins', 'Local clubs': 'Run club meetups and group runs' };
+let who = { name: '[Athlete name]', lead: 'Marathoner in [City]. Season 2026–27.' };
+let mineApart = null, mineTone = null, mineMoments = null, defSel = 'r3';
+if (cpMine) {
+  const p = cpMine.p, u = cpMine.u;
+  const nm = (p.name || u.name || '').trim();
+  who = { name: nm || 'Your name', lead: (SPORTW[p.sport] || 'Athlete') + ' in ' + ((p.city || '').trim() || 'your city') + '. Season 2026–27.' };
+  const stations = (p.interests || []).map((i) => STATION[i]).filter(Boolean).concat(['Race-day post with my official result']);
+  const results = [];
+  (p.times || []).forEach((i) => { const r = SAMPLE_RESULTS[i]; if (r) results.push({ name: r[0], date: r[1], result: r[2] }); });
+  (p.manual || []).forEach((m) => { if (m && m.race) results.push({ name: m.race, date: isoOk(m.date) ? m.date : '2026-10-01', result: (m.time || '') + ' (being checked)' }); });
+  const done = results.map((r, i) => ({ id: 'm' + i, name: r.name, short: r.name.split(' ').slice(-1)[0], date: r.date, dateText: dText(r.date), dist: distOf(r.name), status: 'done', result: r.result }));
+  const goals = (p.races || []).filter((r) => r && (r.name || '').trim()).map((r, i) => {
+    const date = isoOk(r.date) ? r.date : '2027-03-01';
+    const past = date < TODAY;
+    const g = (r.goal || '').trim();
+    return { id: 'g' + i, name: r.name.trim(), short: r.name.trim().split(' ').slice(-1)[0], date, dateText: dText(date), dist: distOf(r.name),
+      status: past ? 'done' : 'goal', result: past ? 'Result being checked' : '', goal: g || 'To finish', title: g ? g + ' at ' + r.name.trim() : 'Racing ' + r.name.trim(),
+      block: 'Race day ' + dText(date), why: (r.why || '').trim(), evidence: done.length ? 'Based on ' + done.length + (done.length === 1 ? ' race result' : ' race results') + ' you added.' : 'Add a race result so businesses can see your recent form.',
+      share: stations.length > 1 ? stations[0] : 'Race updates', backers: 'No offers yet.', stations };
+  });
+  races = done.concat(goals).sort((a, b) => (a.date < b.date ? -1 : 1));
+  if (!races.length) races = [{ id: 'none', name: 'Your first race', short: 'Race', date: '2027-03-01', dateText: 'Mar 1', dist: 13.1, status: 'goal', goal: 'Add a goal', title: 'Add your first race goal', block: 'Add races in your profile to fill in your season.', why: '', evidence: 'Add a race result so businesses can see your recent form.', share: 'Race updates', backers: 'No offers yet.', stations }];
+  const firstGoal = races.find((r) => r.status === 'goal');
+  defSel = (firstGoal || races[races.length - 1]).id;
+  mineApart = (p.apart || []).filter((a) => a && a.t).map((a) => ({ t: a.t, d: (a.d || '').trim() }));
+  mineTone = (p.tone || []).map((x) => x.toLowerCase()).join(' and ');
+  mineMoments = (p.moments || []).filter((m) => m && (m.y || '').trim() && (m.l || '').trim()).sort((a, b) => (a.y < b.y ? -1 : 1)).map((m) => [m.y.trim(), m.l.trim()]);
+}
 const APP = true, W = 358, H = 150, PAD = 10;
 const t = (d) => Date.parse(d + 'T00:00:00Z') / 864e5;
 const t0 = t(SEASON0), t1 = t(SEASON1);
-const X = (d) => PAD + (t(d) - t0) / (t1 - t0) * (W - 2 * PAD);
+const X = (d) => Math.min(W - PAD, Math.max(PAD, PAD + (t(d) - t0) / (t1 - t0) * (W - 2 * PAD)));
 const base = H - 8, y0 = 30;
 const peakH = (dist) => (dist / 31) * (base - y0 - 10);
 const bw = APP ? 16 : 38;
@@ -206,16 +248,20 @@ const toPath = (p) => 'M' + p.map((q) => q[0].toFixed(1) + ' ' + q[1].toFixed(1)
 const past = pts(PAD, tx), fut = pts(tx, W - PAD);
 const role = cpRole('auto');
 const view = s.view || (qp('view') === 'business' || role === 'business' ? 'business' : 'me');
-const selId = s.sel || qp('goal') || 'r3';
-const sel = races.find((r) => r.id === selId) || races[2];
+const selId = s.sel || qp('goal') || defSel;
+const sel = races.find((r) => r.id === selId) || races.find((r) => r.id === defSel) || races[0];
 const months = ['Aug', 'Sep', 'Oct', 'Nov', 'Dec', 'Jan', 'Feb', 'Mar', 'Apr'];
 const mdates = ['2026-08-01', '2026-09-01', '2026-10-01', '2026-11-01', '2026-12-01', '2027-01-01', '2027-02-01', '2027-03-01', '2027-04-01'];
 const weeksOut = (d) => { const w = Math.round((t(d) - t(TODAY)) / 7); return w <= 0 ? 'race week' : w === 1 ? '1 week out' : w + ' weeks out'; };
 const pc = (v, m) => (v / m * 100).toFixed(2) + '%';
 return {
-apart: [{ t: 'Comeback from injury', d: 'Broke my foot in 2024. Racing again by spring 2025.' }, { t: 'Parent runner', d: 'Two kids, 5 a.m. long runs, stroller miles on Sundays.' }, { t: 'Races in a cape', d: "My dad's old superhero cape. He got me into running." }],
-toneText: 'funny and honest',
-moments: [['2019', "Couldn't run a mile"], ['2024', 'Broke my foot three weeks before my first marathon'], ['2026', 'Chasing sub-4 at the race my dad ran']].map((m, i, a) => ({ y: m[0], l: m[1], c: i === a.length - 1 ? '#3D6B52' : '#111111' })),
+apart: mineApart || [{ t: 'Comeback from injury', d: 'Broke my foot in 2024. Racing again by spring 2025.' }, { t: 'Parent runner', d: 'Two kids, 5 a.m. long runs, stroller miles on Sundays.' }, { t: 'Races in a cape', d: "My dad's old superhero cape. He got me into running." }],
+hasMoments: !mineMoments || mineMoments.length > 0,
+hasApart: !mineApart || mineApart.length > 0,
+toneText: mineTone === null ? 'funny and honest' : mineTone,
+hasTone: mineTone === null || mineTone.length > 0,
+who, selHasWhy: !!sel.why, meOffers: view !== 'business' && sel.backers !== 'No offers yet.', otherOffers: !(view !== 'business' && sel.backers !== 'No offers yet.'), noDone: !races.some((r) => r.status === 'done'),
+moments: (mineMoments || [['2019', "Couldn't run a mile"], ['2024', 'Broke my foot three weeks before my first marathon'], ['2026', 'Chasing sub-4 at the race my dad ran']]).map((m, i, a) => ({ y: m[0], l: m[1], c: i === a.length - 1 ? '#3D6B52' : '#111111' })),
 views: [['me', 'Your view'], ['business', 'Business view']].map((v) => ({ label: v[1], on: view === v[0] ? 'true' : 'false', pick: () => this.setState({ view: v[0] }) })),
 isBiz: view === 'business', isMe: view !== 'business',
 monthRow: months.map((m, i) => ({ m, l: pc(X(mdates[i]), W) })),

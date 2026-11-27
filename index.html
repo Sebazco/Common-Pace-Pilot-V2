@@ -91,7 +91,7 @@ ol.steps{margin:0;padding-left:20px;color:var(--body);display:grid;gap:4px;font-
   <div class="facts">
     <div><span class="k">Time</span><span class="v">About 15 minutes for one side, 25 for both.</span></div>
     <div><span class="k">Device</span><span class="v">On a phone, use <b>Phone app</b>. On a computer, either works.</span></div>
-    <div><span class="k">Your data</span><span class="v">This is a clickable prototype. Names and numbers are sample data. Nothing you type is saved or sent, and no email or payment is real.</span></div>
+    <div><span class="k">Your data</span><span class="v">This is a clickable prototype. What you enter at sign-up and in your profile is saved only in this browser, so you can come back to it. Nothing is sent anywhere, other athletes and businesses are sample data, and no email or payment is real.</span></div>
     <div><span class="k">Getting back</span><span class="v">Every screen has a <b>Test tasks</b> button that returns here.</span></div>
   </div>
 
@@ -240,7 +240,7 @@ paint();
 
 document.getElementById('reset').addEventListener('click', () => {
   state = {}; save(state);
-  try { ['cpRole', 'cpAi'].forEach((k) => localStorage.removeItem(k)); } catch (e) {}
+  try { ['cpRole', 'cpAi', 'cpUser', 'cpProfile'].forEach((k) => localStorage.removeItem(k)); } catch (e) {}
   paint();
   document.getElementById('status').textContent = 'Cleared. You can start again from the top.';
 });

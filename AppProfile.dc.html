@@ -49,13 +49,12 @@ a{color:inherit;text-decoration:none}
 <div style="flex:1 1 100%;min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:28px">
 <div>
 <div style="display:flex;flex-wrap:wrap;gap:8px">
-<span style="display:inline-flex;align-items:center;gap:6px;background:#111111;color:#FFFFFF;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5 L5 9 L10 3" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Email verified</span>
 <span style="display:inline-flex;align-items:center;gap:6px;background:#111111;color:#FFFFFF;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5 L5 9 L10 3" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Race results verified</span>
 <span style="border:1px solid #111111;border-radius:999px;padding:3px 12px;font-size:13px;font-weight:600">Open to partnerships</span>
 </div>
-<h1 style="margin:18px 0 0;font-family:'Instrument Serif',serif;font-weight:400;font-size:30px;line-height:.95;letter-spacing:-.025em">[Athlete name]</h1>
-<div style="margin-top:12px;font-size:16px;color:#3A3A3A">Road running &middot; [City, State] &middot; Training for [race]</div>
-<p style="margin:18px 0 0;max-width:560px;font-family:'Instrument Serif',serif;font-size:22px;line-height:1.15;color:#111111">Back-of-the-pack marathoner, front-of-the-pack optimist.</p>
+<h1 style="margin:18px 0 0;font-family:'Instrument Serif',serif;font-weight:400;font-size:30px;line-height:.95;letter-spacing:-.025em">{{me.name}}</h1>
+<div style="margin-top:12px;font-size:16px;color:#3A3A3A">{{me.line}}</div>
+<p style="margin:18px 0 0;max-width:560px;font-family:'Instrument Serif',serif;font-size:22px;line-height:1.15;color:#111111">{{me.head}}</p>
 </div>
 <div style="display:flex;flex-direction:column;gap:18px">
 <sc-if value="{{isBusinessView}}" hint-placeholder-val="{{false}}">
@@ -212,7 +211,7 @@ a{color:inherit;text-decoration:none}
 <div style="flex:1 1 100%;min-width:0">
 <div style="font-size:14px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#6E6E6E">Story</div>
 <h2 style="margin:6px 0 0;font-family:'Instrument Serif',serif;font-weight:400;font-size:30px;line-height:1;letter-spacing:-.02em">Why I run</h2>
-<p style="margin:24px 0 0;color:#3A3A3A">I document the unglamorous middle of training: the early alarms, the bad runs, the small wins. I'm looking for partners who value honest storytelling over polish and who want to reach people just getting started.</p>
+<p style="margin:24px 0 0;color:#3A3A3A">{{me.bio}}</p>
 <div style="margin-top:22px;font-weight:700;font-size:15px">Goals</div>
 <div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:8px">
 <span style="border:1px solid #111111;border-radius:999px;padding:4px 14px;font-size:14px;font-weight:500">Finish a first marathon</span>
@@ -296,6 +295,18 @@ super(props);
 this.state = { mode: 'recent', pick: 1, view: 'me', q: '', intro: [], race: 0 };
 }
 renderVals() {
+// The tester's own profile, saved in this browser by sign-up and the profile builder.
+// Used only when they look at their own page, never when a business is browsing.
+const cpMine = (() => { try { const q = new URLSearchParams(window.location.search); const as = q.get('as') || localStorage.getItem('cpRole') || 'athlete'; if (as === 'business' || q.get('view') === 'business') return null; const p = JSON.parse(localStorage.getItem('cpProfile') || 'null'); const u = JSON.parse(localStorage.getItem('cpUser') || 'null'); if (!p && !u) return null; return { p: p || {}, u: u || {} }; } catch (e) { return null; } })();
+const SPORTN = { Running: 'Road running', Triathlon: 'Triathlon', Cycling: 'Cycling', Swimming: 'Swimming', Trail: 'Trail running', Ultra: 'Ultrarunning' };
+let me = { name: '[Athlete name]', line: 'Road running · [City, State] · Training for [race]', head: 'Back-of-the-pack marathoner, front-of-the-pack optimist.', bio: "I document the unglamorous middle of training: the early alarms, the bad runs, the small wins. I'm looking for partners who value honest storytelling over polish and who want to reach people just getting started." };
+if (cpMine) {
+  const p = cpMine.p, u = cpMine.u;
+  const next = (p.races || []).filter((r) => r && (r.name || '').trim()).map((r) => r.name.trim())[0];
+  me = { name: (p.name || u.name || '').trim() || 'Your name',
+    line: [SPORTN[p.sport] || 'Endurance', (p.city || '').trim() || 'your city', next ? 'Training for ' + next : ''].filter(Boolean).join(' · '),
+    head: (p.head || '').trim(), bio: (p.bio || '').trim() };
+}
 const races = [{ dist: '13.1 mi', date: 'Oct 4', time: '1:52:10', name: 'City Half Marathon' }, { dist: '6.2 mi', date: 'Sep 14', time: '51:42', name: 'Fall 10K' }, { dist: '26.2 mi', date: 'Apr 20', time: '4:03:55', name: 'Spring Marathon' }];
 const ri = Math.min(this.state.race, races.length - 1);
 const s = this.state;
@@ -320,6 +331,7 @@ const activities = acts.map((a, i) => { const on = s.pick === i; return { ...a, 
 const st = (status) => {
 if (status === 'Verified') return { bg: '#111111', fg: '#FFFFFF', borderStyle: 'solid' };
 if (status === 'Athlete-reported') return { bg: 'transparent', fg: '#111111', borderStyle: 'solid' };
+
 return { bg: '#F4F4F2', fg: '#111111', borderStyle: 'dashed' };
 };
 const rawMetrics = [
@@ -349,6 +361,7 @@ send: () => this.setState({ intro: [...s.intro, c.name] })
 }));
 const vmk = (label, key) => { const on = s.view === key; return { label, on, bg: on ? '#111111' : 'transparent', fg: on ? '#FFFFFF' : '#111111', pick: () => this.setState({ view: key }) }; };
 return {
+me,
 ...rpVals,
 race: races[ri], raceCount: (ri + 1) + ' of ' + races.length,
 prevRace: () => this.setState({ race: Math.max(ri - 1, 0) }), prevRaceOff: ri === 0, prevRaceOp: ri === 0 ? .35 : 1,

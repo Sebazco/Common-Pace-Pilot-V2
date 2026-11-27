@@ -201,7 +201,7 @@ dobHint: age !== null && !adult ? 'Common Pace is for people 18 and older for no
 dobColor: age !== null && !adult ? '#111111' : '#6E6E6E', dobRole: age !== null && !adult ? 'alert' : 'note',
 ai: !!s.ai, toggleAi: () => this.setState({ ai: !s.ai }),
 canCreate, cannotCreate: !canCreate, canLogin, cannotLogin: !canLogin, canVerify, cannotVerify: !canVerify,
-create: () => { if (canCreate) { this.setState({ view: 'done' }); toTop(); } },
+create: () => { if (canCreate) { try { localStorage.setItem('cpUser', JSON.stringify({ name: s.name.trim(), email: s.email.trim(), role: cpRole('auto'), created: Date.now() })); localStorage.removeItem('cpProfile'); } catch (e) {} this.setState({ view: 'done' }); toTop(); } },
 verify: () => { if (canVerify) { this.setState({ view: 'done' }); toTop(); } },
 goLogin: () => { this.setState({ view: 'login' }); toTop(); },
 goSignup: () => { this.setState({ view: 'signup' }); toTop(); },

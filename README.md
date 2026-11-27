@@ -3,7 +3,7 @@
 A clickable prototype of Common Pace, an endurance sponsorship marketplace, set up for usability testing.
 Testers open the start page, pick a side (athlete or business), and work through short tasks on a phone or a computer.
 
-**This is a prototype.** All names and numbers are sample data. There is no backend: nothing a tester types is saved or sent, and no email or payment is real.
+**This is a prototype.** There is no backend. What a tester enters at sign-up and in the profile builder is saved only in their own browser (localStorage), so their Season and profile pages show it and they can come back later. Nothing is sent anywhere, other athletes and businesses are sample data, and no email or payment is real. **Start over** on the tasks page clears it.
 
 ## Put it online with GitHub Pages
 

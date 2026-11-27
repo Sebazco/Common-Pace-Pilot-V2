@@ -461,12 +461,22 @@ apart: [], customTrait: '', tone: [], moments: [{ y: '', l: '' }, { y: '', l: ''
 vids: [blankVid, blankVid, blankVid],
 times: [], pv: 0, found: false, manual: [], mRace: '', mDate: '', mDist: '', mTime: '', mLink: '',
 soc: [blankSoc, blankSoc, blankSoc],
-comps: [], cats: [], avail: '', rate: '', vis: 'Public', confirm: false, done: false
+comps: [], cats: [], avail: '', rate: '', vis: 'Public', confirm: false, done: false, published: false
 };
+try {
+  const saved = JSON.parse(localStorage.getItem('cpProfile') || 'null');
+  if (saved && typeof saved === 'object') this.state = { ...this.state, ...saved, done: false };
+  const u = JSON.parse(localStorage.getItem('cpUser') || 'null');
+  if (u && u.name && !this.state.name) this.state.name = u.name;
+} catch (e) {}
 }
 goStep(o) { this.setState(o); setTimeout(() => { const e = document.getElementById('bscroll'); if (e) e.scrollTop = 0; }, 0); }
 renderVals() {
 const s = this.state;
+try {
+  const { done, ...keep } = s;
+  localStorage.setItem('cpProfile', JSON.stringify({ ...keep, vids: s.vids.map((v) => ({ ...v, url: '', libId: '' })), published: !!(s.published || s.done), savedAt: Date.now() }));
+} catch (e) {}
 const set = (k) => (e) => this.setState({ [k]: e.target.value });
 const chip = (on) => ({ bg: on ? '#111111' : '#FFFFFF', fg: on ? '#FFFFFF' : '#111111' });
 const single = (key, labels) => labels.map((l) => { const on = s[key] === l; return { label: l, on, bg: chip(on).bg, fg: chip(on).fg, pick: () => this.setState({ [key]: l }) }; });
@@ -664,7 +674,7 @@ showBack: s.step > 1, showContinue: s.step < 7,
 showPublishOn: s.step === 7 && canPublish, showPublishOff: s.step === 7 && !canPublish, showMissing: s.step === 7 && !hasReq,
 goBack: () => this.goStep({ step: Math.max(1, s.step - 1) }),
 goNext: () => this.goStep({ step: Math.min(7, s.step + 1) }),
-publish: () => { if (canPublish) this.setState({ done: true }); },
+publish: () => { if (canPublish) this.setState({ done: true, published: true }); },
 editAgain: () => this.setState({ done: false, step: 1, confirm: false }),
 visibilityText: s.vis === 'Public' ? 'businesses searching the marketplace' : 'anyone you share your link with',
 previewName: s.name.trim() || 'Your name',
