@@ -91,7 +91,7 @@ ol.steps{margin:0;padding-left:20px;color:var(--body);display:grid;gap:4px;font-
   <div class="facts">
     <div><span class="k">Time</span><span class="v">About 15 minutes for one side, 25 for both.</span></div>
     <div><span class="k">Device</span><span class="v">On a phone, use <b>Phone app</b>. On a computer, either works.</span></div>
-    <div><span class="k">Your data</span><span class="v">This is a clickable prototype. What you enter at sign-up and in your profile is saved only in this browser, so you can come back to it. Nothing is sent anywhere, other athletes and businesses are sample data, and no email or payment is real.</span></div>
+    <div><span class="k">Your data</span><span class="v">This is a clickable prototype. What you enter at sign-up and in your profile is saved only in this browser, so you can come back to it. Deals you make are saved the same way. Nothing is sent anywhere. The 5 athletes and 5 campaigns are samples, and no email or payment is real.</span></div>
     <div><span class="k">Getting back</span><span class="v">Every screen has a <b>Test tasks</b> button that returns here.</span></div>
   </div>
 
@@ -147,12 +147,12 @@ const T = {
               'Tap through your races and read the goal card.',
               'Tap <b>2 businesses have reached out</b>.'],
       done: 'You can say in a sentence what a business sees about you.' },
-    { id: 'a3', title: 'Raise your hand for a campaign', time: '2 min',
+    { id: 'a3', title: 'Accept a campaign', time: '3 min',
       app: 'AppDiscover.dc.html?as=athlete', web: 'Campaigns.dc.html?as=athlete',
-      steps: ['Pick a campaign that looks right and read why it fits you.',
-              'Tap <b>I\'m interested</b>. Add a note if you want to.',
-              'Send it.'],
-      done: 'The campaign shows <b>Interested</b>.' },
+      steps: ['Look through the 5 campaigns. Read why each one fits you and what the business offers.',
+              'Pick one and tap <b>Accept campaign</b>. Add a note if you want to.',
+              'Tap <b>Accept campaign</b> again to confirm, then <b>See it in Deals</b>.'],
+      done: 'The campaign is listed in <b>Deals</b> with its terms and deliverables.' },
     { id: 'a4', title: 'Accept an offer and track it', time: '3 min',
       app: 'AppMessages.dc.html?as=athlete', web: 'Messages.dc.html?as=athlete',
       steps: ['Open the invitation from [Local running store] and tap <b>Accept</b>.',
@@ -172,16 +172,19 @@ const T = {
               'Now try <b>honest gear reviews from parent runners</b>. No one matches everything, so you\'ll see the closest matches.',
               'Tap <b>View season</b> on someone who interests you.'],
       done: 'You can name the athlete you\'d sponsor and why.' },
-    { id: 'b3', title: 'Make an offer', time: '3 min',
-      app: 'AppBack.dc.html?goal=r3&as=business', web: 'Back.dc.html?goal=r3&as=business',
-      steps: ['Decide what to offer: cash, product or both.',
+    { id: 'b3', title: 'Sign an athlete', time: '4 min',
+      app: 'AppFind.dc.html?as=business', web: 'Find.dc.html?as=business',
+      steps: ['On an athlete you like, tap <b>Make an offer</b>.',
+              'Decide what to offer: cash, product or both.',
               'Pick the aid stations you want to sponsor.',
               'Turn on a finish-line bonus and choose the condition.',
-              'Agree to the terms and tap <b>Send offer</b>.'],
-      done: 'You see the offer-sent screen.' },
+              'Agree to the terms and tap <b>Send offer</b>. Sample athletes accept right away.',
+              'Tap <b>See it in Deals</b>.'],
+      done: 'The athlete shows in <b>Deals</b> with your aid stations as deliverables.' },
     { id: 'b4', title: 'Follow the race', time: '2 min',
       app: 'AppCourse.dc.html?as=business', web: 'Course.dc.html?as=business',
-      steps: ['Check whether the athlete is on pace and which aid stations are done.',
+      steps: ['From the deal card in Deals, tap <b>See the course</b>, or use the start link for the sample course.',
+              'Check whether the athlete is on pace and which aid stations are done.',
               'Tap <b>Race day: load official result (sample)</b>.'],
       done: 'The finish-line bonus shows as unlocked.' },
     { id: 'b5', title: 'Post a campaign', time: '4 min',
@@ -240,7 +243,7 @@ paint();
 
 document.getElementById('reset').addEventListener('click', () => {
   state = {}; save(state);
-  try { ['cpRole', 'cpAi', 'cpUser', 'cpProfile'].forEach((k) => localStorage.removeItem(k)); } catch (e) {}
+  try { ['cpRole', 'cpAi', 'cpUser', 'cpProfile', 'cpDeals'].forEach((k) => localStorage.removeItem(k)); } catch (e) {}
   paint();
   document.getElementById('status').textContent = 'Cleared. You can start again from the top.';
 });

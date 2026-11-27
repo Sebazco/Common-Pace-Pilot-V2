@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>App: Find athletes</title>
+<script src="./data.js"></script>
 <script src="./support.js"></script>
 <style id="pilot-css">.pilot-back{position:fixed;z-index:9999;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 14px;border-radius:999px;background:#111111;color:#FFFFFF;font:600 13px/1 "Hanken Grotesk",system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.18)}.pilot-back:focus-visible{outline:2px solid #3D6B52;outline-offset:3px}.pilot-back{right:max(12px,env(safe-area-inset-right,0px));bottom:calc(86px + env(safe-area-inset-bottom,0px))}@media (min-width:520px){html,body{background:#E7E7E4}body{padding:28px 0}#dc-root{width:390px;margin:0 auto;box-shadow:0 10px 40px rgba(0,0,0,.14);border-radius:28px;overflow:hidden;background:#FFFFFF}.pilot-back{left:24px;right:auto;top:24px;bottom:auto}}</style>
 </head>
@@ -126,9 +127,10 @@ input,textarea{font-family:inherit}
 <div class="muted" style="padding-left:16px;padding-right:16px">{{g.desc}}</div>
 <div class="x" data-scroll-x="1" style="margin-top:14px;padding:0 16px 6px">
 <sc-for list="{{g.people}}" as="a" hint-placeholder-count="2">
-<div style="width:264px;border:1px solid rgba(17,17,17,.12);border-radius:18px;padding:18px;box-sizing:border-box;background:#FFFFFF">
+<div style="width:264px;border:1px solid rgba(17,17,17,.12);border-radius:18px;padding:18px;overflow:hidden;box-sizing:border-box;background:#FFFFFF">
+<div role="img" aria-label="{{a.photoAlt}}" style="margin:-18px -18px 16px;height:150px;background:#9DB1A4 url('{{a.photo}}') center/cover no-repeat"></div>
 <div style="display:flex;justify-content:space-between;align-items:center"><span class="bibmini"><span>NO.</span><span>{{a.bib}}</span></span><span style="font-size:12px;font-weight:600;color:{{a.fitColor}}">{{a.fitText}}</span></div>
-<div style="margin-top:14px;font-weight:600">[Athlete name]</div>
+<div style="margin-top:14px;font-weight:600">{{a.name}}</div>
 <div class="muted">{{a.sport}} &middot; {{a.area}} &middot; {{a.followers}} followers</div>
 <div style="margin-top:12px;font-family:'Instrument Serif',serif;font-size:20px;line-height:1.15">{{a.trait}}</div>
 <sc-if value="{{a.hasMiss}}" hint-placeholder-val="{{false}}"><div style="margin-top:8px;font-size:13px;line-height:1.35"><div class="gtext" style="font-weight:600">{{a.hitText}}</div><div style="color:#8A8A8A">{{a.missText}}</div></div></sc-if>
@@ -163,16 +165,7 @@ const races = [
 { id: 'wt', name: 'Winter Trail 30K', dateText: 'Feb 7', dist: 'Ultra' },
 { id: 'sm', name: 'Spring Trail 50K', dateText: 'Apr 10', dist: 'Ultra' }
 ];
-const people = [
-{ bib: '0147', traits: ['Comeback from injury', 'Races in a cape'], sport: 'Run', area: '[Neighborhood A]', goal: 'Sub-4:00', race: 'cm', style: 'Gear reviews', backing: 'Both', fit: [3, 3, 3, 2], followers: '2.4k', peaks: [0.2, 0.35, 0.6, 0.9] },
-{ bib: '0212', traits: ['Parent runner'], sport: 'Run', area: '[Neighborhood B]', goal: 'First marathon finish', race: 'cm', style: 'First-timers', backing: 'Product', fit: [3, 2, 3, 3], followers: '1.1k', peaks: [0.3, 0.6] },
-{ bib: '0605', traits: ['Started after 40'], sport: 'Run', area: '[Neighborhood C]', goal: 'Sub-3:30, Boston qualifier', race: 'cm', style: 'Storytellers', backing: 'Cash', fit: [2, 3, 3, 1], followers: '12k', peaks: [0.15, 0.4, 0.6] },
-{ bib: '0094', traits: ['Run club captain'], sport: 'Run', area: '[Neighborhood A]', goal: 'Turkey Trot PR', race: 'tt', style: 'First-timers', backing: 'Product', fit: [2, 3, 3, 3], followers: '640', peaks: [0.5, 0.62] },
-{ bib: '0388', traits: ['Runs before sunrise'], sport: 'Run', area: '[Neighborhood D]', goal: 'Sub-1:45 half', race: 'jh', style: 'Storytellers', backing: 'Cash', fit: [2, 3, 3, 2], followers: '5.8k', peaks: [0.25, 0.7] },
-{ bib: '0520', traits: ['Run commuter'], sport: 'Run', area: '[Neighborhood B]', goal: 'Sub-50 10K', race: 'nr', style: 'Gear reviews', backing: 'Product', fit: [3, 2, 3, 3], followers: '980', peaks: [0.3, 0.55, 0.78] },
-{ bib: '0333', traits: ['Trail volunteer'], sport: 'Trail', area: '[Neighborhood E]', goal: 'Top 10 in age group', race: 'wt', style: 'Gear reviews', backing: 'Cash', fit: [3, 3, 2, 2], followers: '7.1k', peaks: [0.2, 0.5, 0.85] },
-{ bib: '0451', traits: ['Sober and running'], sport: 'Trail', area: '[Neighborhood E]', goal: 'First ultra finish', race: 'sm', style: 'Storytellers', backing: 'Both', fit: [3, 2, 2, 3], followers: '3.2k', peaks: [0.4, 0.95] }
-];
+const people = ((window.CP_DATA && window.CP_DATA.athletes) || []).map((a) => ({ id: a.id, name: a.name, photo: a.photo, photoAlt: a.photoAlt, bib: a.bib, traits: a.apart.map((x) => x.t), sport: a.findSport, area: a.area, goal: a.findGoal, race: a.findRace, style: a.style, backing: 'Both', fit: a.fit, followers: a.followers, peaks: a.peaks }));
 const styles = { 'Gear reviews': 'Honest, detailed gear reviews and training tips', 'First-timers': 'New to racing. Relatable to beginner customers', 'Storytellers': 'Video stories about training life and race days' };
 const DISTS = ['All', '5K', '10K', 'Half', 'Marathon', 'Ultra'], BACKS = ['Any', 'Cash', 'Product'];
 const parse = (q) => { const t = q.toLowerCase(), out = [];
@@ -212,7 +205,7 @@ distRows: DISTS.map((d) => { const on = dist === d; return { label: d === 'All' 
 backRows: BACKS.map((b) => { const on = back === b; return { label: b === 'Any' ? 'Any backing' : b, on: on ? 'true' : 'false', bg: on ? '#111111' : '#FFFFFF', fg: on ? '#FFFFFF' : '#111111', pick: () => this.setState({ back: b, heard: s.heard.filter((h) => h[0] !== 'back') }) }; }),
 countText: (fuzzy ? 'No exact match. ' + match.length + ' closest' : match.length + (match.length === 1 ? ' athlete' : ' athletes') + ' with open goals') + (s.race ? ' at ' + raceOf(s.race).name : ' near [City]'),
 empty: match.length === 0,
-fuzzy: fuzzy, groups: groupNames.map((k, gi) => ({ tag: fuzzy ? '' : 'PACE ' + 'ABC'.charAt(gi), name: fuzzy ? 'Closest matches' : k, desc: fuzzy ? 'Sorted by how much of your search they match.' : styles[k], people: match.filter((p) => fuzzy || p.style === k).sort((a, b) => (fuzzy ? hitN(b) - hitN(a) : 0) || score(b) - score(a)).map((p) => { const r = raceOf(p.race), fw = fitWord(score(p)); const gx = p.peaks[p.peaks.length - 1] * 220; let gy = 30; p.peaks.forEach((f, i) => { const dx = (gx - f * 220) / 12; gy -= (10 + i * 5) * Math.exp(-dx * dx); }); return { bib: p.bib, sport: p.sport, area: p.area, followers: p.followers, goal: p.goal, raceText: r.name + ' \u00b7 ' + r.dateText, trait: p.traits[0], hasMiss: fuzzy, hitText: fuzzy ? 'Matches ' + crit.filter((c) => c.ok(p)).map((c) => c.label).join(', ') : '', missText: fuzzy ? 'Not ' + crit.filter((c) => !c.ok(p)).map((c) => c.label).join(', ') : '', fitText: fw[0], fitColor: fw[0] === 'Strong fit' ? '#3D6B52' : '#8A8A8A', spark: spark(p.peaks), gx: gx.toFixed(1), gy: gy.toFixed(1), fits: ['Content', 'Audience', 'Location', 'Timing'].map((k2, i) => ({ k: k2, c1: seg(p.fit[i], 0), c2: seg(p.fit[i], 1), c3: seg(p.fit[i], 2) })), backHref: P + 'Back.dc.html?goal=r3&bib=' + p.bib + '&as=business', seasonHref: P + 'Season.dc.html?view=business&as=business' }; }) }))
+fuzzy: fuzzy, groups: groupNames.map((k, gi) => ({ tag: fuzzy ? '' : 'PACE ' + 'ABC'.charAt(gi), name: fuzzy ? 'Closest matches' : k, desc: fuzzy ? 'Sorted by how much of your search they match.' : styles[k], people: match.filter((p) => fuzzy || p.style === k).sort((a, b) => (fuzzy ? hitN(b) - hitN(a) : 0) || score(b) - score(a)).map((p) => { const r = raceOf(p.race), fw = fitWord(score(p)); const gx = p.peaks[p.peaks.length - 1] * 220; let gy = 30; p.peaks.forEach((f, i) => { const dx = (gx - f * 220) / 12; gy -= (10 + i * 5) * Math.exp(-dx * dx); }); return { bib: p.bib, sport: p.sport, area: p.area, followers: p.followers, goal: p.goal, raceText: r.name + ' \u00b7 ' + r.dateText, trait: p.traits[0], hasMiss: fuzzy, hitText: fuzzy ? 'Matches ' + crit.filter((c) => c.ok(p)).map((c) => c.label).join(', ') : '', missText: fuzzy ? 'Not ' + crit.filter((c) => !c.ok(p)).map((c) => c.label).join(', ') : '', fitText: fw[0], fitColor: fw[0] === 'Strong fit' ? '#3D6B52' : '#8A8A8A', spark: spark(p.peaks), gx: gx.toFixed(1), gy: gy.toFixed(1), fits: ['Content', 'Audience', 'Location', 'Timing'].map((k2, i) => ({ k: k2, c1: seg(p.fit[i], 0), c2: seg(p.fit[i], 1), c3: seg(p.fit[i], 2) })), id: p.id, name: p.name, photo: p.photo, photoAlt: p.photoAlt, backHref: P + 'Back.dc.html?athlete=' + p.id + '&as=business', seasonHref: P + 'Season.dc.html?view=business&as=business&athlete=' + p.id }; }) }))
 };
 }
 }

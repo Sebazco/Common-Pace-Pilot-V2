@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Athlete Profile</title>
+<script src="./data.js"></script>
 <script src="./support.js"></script>
 <style id="pilot-css">.pilot-back{position:fixed;z-index:9999;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 14px;border-radius:999px;background:#111111;color:#FFFFFF;font:600 13px/1 "Hanken Grotesk",system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.18)}.pilot-back:focus-visible{outline:2px solid #3D6B52;outline-offset:3px}.pilot-back{left:max(16px,env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px))}</style>
 </head>
@@ -46,6 +47,7 @@ a{color:inherit;text-decoration:none}
 <g stroke="#111111" stroke-linecap="round" fill="none" stroke-opacity=".10"><path d="M30 440 L200 0" stroke-width="16"/><path d="M110 440 L280 0" stroke-width="16"/><path d="M190 440 L360 0" stroke-width="16"/></g>
 </svg>
 <span style="position:relative;font-weight:600;font-size:14px;letter-spacing:.12em;text-transform:uppercase">Athlete photo</span>
+<sc-if value="{{me.hasPhoto}}" hint-placeholder-val="{{false}}"><div role="img" aria-label="{{me.photoAlt}}" style="position:absolute;inset:0;border-radius:inherit;background:#9DB1A4 url('{{me.photo}}') center/cover no-repeat"></div></sc-if>
 </div>
 
 <div style="flex:1 1 480px;min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:28px">
@@ -291,11 +293,13 @@ renderVals() {
 // Used only when they look at their own page, never when a business is browsing.
 const cpMine = (() => { try { const q = new URLSearchParams(window.location.search); const as = q.get('as') || localStorage.getItem('cpRole') || 'athlete'; if (as === 'business' || q.get('view') === 'business') return null; const p = JSON.parse(localStorage.getItem('cpProfile') || 'null'); const u = JSON.parse(localStorage.getItem('cpUser') || 'null'); if (!p && !u) return null; return { p: p || {}, u: u || {} }; } catch (e) { return null; } })();
 const SPORTN = { Running: 'Road running', Triathlon: 'Triathlon', Cycling: 'Cycling', Swimming: 'Swimming', Trail: 'Trail running', Ultra: 'Ultrarunning' };
-let me = { name: '[Athlete name]', line: 'Road running · [City, State] · Training for [race]', head: 'Back-of-the-pack marathoner, front-of-the-pack optimist.', bio: "I document the unglamorous middle of training: the early alarms, the bad runs, the small wins. I'm looking for partners who value honest storytelling over polish and who want to reach people just getting started." };
-if (cpMine) {
-  const p = cpMine.p, u = cpMine.u;
+let me = { hasPhoto: false, photo: '', photoAlt: '', name: '[Athlete name]', line: 'Road running · [City, State] · Training for [race]', head: 'Back-of-the-pack marathoner, front-of-the-pack optimist.', bio: "I document the unglamorous middle of training: the early alarms, the bad runs, the small wins. I'm looking for partners who value honest storytelling over polish and who want to reach people just getting started." };
+const sampleA = (() => { try { const id = new URLSearchParams(window.location.search).get('athlete'); return id && window.CP_DATA ? window.CP_DATA.athlete(id) : null; } catch (e) { return null; } })();
+const src = sampleA ? { p: sampleA, u: {} } : cpMine;
+if (src) {
+  const p = src.p, u = src.u;
   const next = (p.races || []).filter((r) => r && (r.name || '').trim()).map((r) => r.name.trim())[0];
-  me = { name: (p.name || u.name || '').trim() || 'Your name',
+  me = { hasPhoto: !!p.photo, photo: p.photo || '', photoAlt: p.photoAlt || '', name: (p.name || u.name || '').trim() || 'Your name',
     line: [SPORTN[p.sport] || 'Endurance', (p.city || '').trim() || 'your city', next ? 'Training for ' + next : ''].filter(Boolean).join(' · '),
     head: (p.head || '').trim(), bio: (p.bio || '').trim() };
 }

@@ -39,6 +39,30 @@ With the line left empty, testers are asked to tell whoever invited them.
 
 The **It worked / I got stuck** ticks are kept only in each tester's own browser. Use the form to see results.
 
+## Sample athletes and campaigns
+
+`data.js` holds 5 sample athletes and 5 sample campaigns that every screen uses. Edit that file to change names, goals, offers or photos.
+Names in [brackets] are placeholders, not real people or businesses.
+Deals a tester makes (accepting a campaign, or a business signing an athlete) are saved in their browser under `cpDeals`.
+
+### Photo credits
+
+Photos are free [Unsplash](https://unsplash.com/license) photos, loaded from images.unsplash.com when the page opens.
+If one fails to load, a plain green panel shows instead. Chosen so faces aren't clearly visible, since each sits next to a made-up profile.
+
+| Used for | Photo |
+| --- | --- |
+| [Maya R.] | https://unsplash.com/photos/person-running-on-top-on-hill-during-daytime-CVvFVQ_-oUg |
+| [Dee K.] | https://unsplash.com/photos/man-running-on-road-near-grass-field-mQVWb7kUoOE |
+| [Sam O.] | https://unsplash.com/photos/runners-in-a-race-with-motion-blur-OpDIYfAb4WQ |
+| [Ana P.] | https://unsplash.com/photos/silhouette-of-three-women-running-on-grey-concrete-road-oGv9xIl7DkY |
+| [Jo T.] | https://unsplash.com/photos/woman-running-on-rocky-trail-I1EWTM5mFEM |
+| [Local running store] | https://unsplash.com/photos/people-running-on-gray-asphalt-road-during-daytime-Y0woUmyxGrw |
+| [Recovery studio] | https://unsplash.com/photos/person-massaging-the-back-of-a-woman-hBLf2nvp-Yc |
+| [Sports nutrition company] | https://unsplash.com/photos/grayscale-photo-of-men-running-on-marathon-wQNHTxEhIr8 |
+| [Neighborhood coffee shop] | https://unsplash.com/photos/three-person-holding-beverage-cups-6VhPY27jdps |
+| [Trail shoe company] | https://unsplash.com/photos/man-running-on-the-mountain-GYr9A2CPMhY |
+
 ## What's in the folder
 
 | File | What it is |
@@ -47,6 +71,7 @@ The **It worked / I got stuck** ticks are kept only in each tester's own browser
 | `App*.dc.html` | Phone app screens (shown in a phone-sized frame on computers) |
 | other `*.dc.html` | Website screens |
 | `TopNav.dc.html`, `AppTabs.dc.html` | Shared navigation used by the screens |
+| `data.js` | The 5 sample athletes and 5 sample campaigns, and the deal helper |
 | `support.js` | Runtime that renders the screens; loads React from cdn.jsdelivr.net |
 | `.nojekyll` | Tells GitHub Pages to serve the files as they are |
 
