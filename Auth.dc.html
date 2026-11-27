@@ -171,6 +171,7 @@ const age = (() => { if (!s.dob) return null; const b = new Date(s.dob + 'T00:00
 const adult = age !== null && age >= 18;
 const canCreate = s.name.trim().length > 0 && emailOk && adult && s.pw.length >= 8 && s.terms;
 const canLogin = emailOk && s.pw.length > 0;
+const toTop = () => setTimeout(() => { try { window.scrollTo(0, 0); document.querySelectorAll('[data-scroll-top]').forEach((el) => { el.scrollTop = 0; }); } catch (e) {} }, 0);
 const missing = [];
 if (s.name.trim().length === 0) missing.push(s.role === 'Athlete' ? 'your name' : 'your business name');
 if (!emailOk) missing.push('a valid email');
@@ -200,10 +201,10 @@ dobHint: age !== null && !adult ? 'Common Pace is for people 18 and older for no
 dobColor: age !== null && !adult ? '#111111' : '#6E6E6E', dobRole: age !== null && !adult ? 'alert' : 'note',
 ai: !!s.ai, toggleAi: () => this.setState({ ai: !s.ai }),
 canCreate, cannotCreate: !canCreate, canLogin, cannotLogin: !canLogin, canVerify, cannotVerify: !canVerify,
-create: () => { if (canCreate) this.setState({ view: 'done' }); },
-verify: () => { if (canVerify) this.setState({ view: 'done' }); },
-goLogin: () => this.setState({ view: 'login' }),
-goSignup: () => this.setState({ view: 'signup' }),
+create: () => { if (canCreate) { this.setState({ view: 'done' }); toTop(); } },
+verify: () => { if (canVerify) { this.setState({ view: 'done' }); toTop(); } },
+goLogin: () => { this.setState({ view: 'login' }); toTop(); },
+goSignup: () => { this.setState({ view: 'signup' }); toTop(); },
 isAthlete: s.role === 'Athlete', isBusiness: s.role === 'Business', _r: (s.view === 'done' ? (() => { try { localStorage.setItem('cpRole', s.role === 'Business' ? 'business' : 'athlete'); localStorage.setItem('cpAi', s.ai ? 'on' : 'off'); } catch (e) {} return ''; })() : '')
 };
 }

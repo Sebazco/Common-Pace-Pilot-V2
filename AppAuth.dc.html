@@ -20,7 +20,7 @@ a{color:inherit;text-decoration:none}
 </style>
 </helmet>
 <div style="position:relative;width:390px;height:844px;overflow:hidden;background:#FFFFFF;color:#111111;font-family:'Hanken Grotesk',system-ui,sans-serif;font-size:16px;line-height:1.45">
-<div style="position:absolute;left:0;right:0;top:0;bottom:0;overflow-y:auto">
+<div style="position:absolute;left:0;right:0;top:0;bottom:0;overflow-y:auto" data-scroll-top>
 <div style="padding:16px 16px 0;box-sizing:border-box"><a href="AppWelcome.dc.html" style="display:inline-flex;align-items:center;gap:10px;min-height:44px"><svg width="28" height="28" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="8" fill="#111111"/><path d="M9.5 27 L17.5 9" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/><path d="M18.5 27 L26.5 9" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/></svg><span style="font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase">Common Pace</span></a></div>
 <div style="padding:12px 16px 40px">
 <div style="width:100%;max-width:420px">
@@ -149,6 +149,7 @@ const age = (() => { if (!s.dob) return null; const b = new Date(s.dob + 'T00:00
 const adult = age !== null && age >= 18;
 const canCreate = s.name.trim().length > 0 && emailOk && adult && s.pw.length >= 8 && s.terms;
 const canLogin = emailOk && s.pw.length > 0;
+const toTop = () => setTimeout(() => { try { window.scrollTo(0, 0); document.querySelectorAll('[data-scroll-top]').forEach((el) => { el.scrollTop = 0; }); } catch (e) {} }, 0);
 const missing = [];
 if (s.name.trim().length === 0) missing.push(s.role === 'Athlete' ? 'your name' : 'your business name');
 if (!emailOk) missing.push('a valid email');
@@ -178,10 +179,10 @@ dobHint: age !== null && !adult ? 'Common Pace is for people 18 and older for no
 dobColor: age !== null && !adult ? '#111111' : '#6E6E6E', dobRole: age !== null && !adult ? 'alert' : 'note',
 ai: !!s.ai, toggleAi: () => this.setState({ ai: !s.ai }),
 canCreate, cannotCreate: !canCreate, canLogin, cannotLogin: !canLogin, canVerify, cannotVerify: !canVerify,
-create: () => { if (canCreate) this.setState({ view: 'done' }); },
-verify: () => { if (canVerify) this.setState({ view: 'done' }); },
-goLogin: () => this.setState({ view: 'login' }),
-goSignup: () => this.setState({ view: 'signup' }),
+create: () => { if (canCreate) { this.setState({ view: 'done' }); toTop(); } },
+verify: () => { if (canVerify) { this.setState({ view: 'done' }); toTop(); } },
+goLogin: () => { this.setState({ view: 'login' }); toTop(); },
+goSignup: () => { this.setState({ view: 'signup' }); toTop(); },
 isAthlete: s.role === 'Athlete', isBusiness: s.role === 'Business', _r: (s.view === 'done' ? (() => { try { localStorage.setItem('cpRole', s.role === 'Business' ? 'business' : 'athlete'); localStorage.setItem('cpAi', s.ai ? 'on' : 'off'); } catch (e) {} return ''; })() : '')
 };
 }
