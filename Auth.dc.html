@@ -127,31 +127,10 @@ a{color:inherit;text-decoration:none}
 </div>
 </sc-if>
 
-<!-- VERIFY -->
-<sc-if value="{{isVerify}}" hint-placeholder-val="{{false}}">
-<div>
-<h1 style="margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:52px;line-height:1;letter-spacing:-.01em">Check your email</h1>
-<p style="margin:16px 0 0;color:#3A3A3A">Enter the 6-digit code we sent to {{email}}. Verifying your email is how we keep fake accounts out.</p>
-<div style="margin-top:24px">
-<label for="code" style="display:block;font-weight:600;font-size:15px;margin-bottom:6px">Verification code</label>
-<input id="code" type="text" inputmode="numeric" maxlength="6" value="{{code}}" onChange="{{setCode}}" placeholder="000000" style="width:100%;box-sizing:border-box;padding:14px 16px;font-size:26px;letter-spacing:.4em;text-align:center;border:1px solid #9A9A9A;border-radius:12px;color:#111111;background:#FFFFFF">
-</div>
-<div style="margin-top:20px">
-<sc-if value="{{canVerify}}" hint-placeholder-val="{{false}}">
-<button type="button" onClick="{{verify}}" style="width:100%;background:#111111;color:#FFFFFF;border:0;border-radius:999px;padding:16px;font-size:17px;font-weight:600;min-height:52px">Verify and continue</button>
-</sc-if>
-<sc-if value="{{cannotVerify}}" hint-placeholder-val="{{true}}">
-<button type="button" disabled style="width:100%;background:#E2E2E2;color:#6E6E6E;border:0;border-radius:999px;padding:16px;font-size:17px;font-weight:600;min-height:52px;cursor:not-allowed">Verify and continue</button>
-</sc-if>
-</div>
-<button type="button" onClick="{{goSignup}}" style="margin-top:12px;background:none;border:0;padding:10px 0;min-height:44px;font-size:15px;font-weight:600;color:#111111;text-decoration:underline">Use a different email</button>
-</div>
-</sc-if>
-
 <!-- DONE -->
 <sc-if value="{{isDone}}" hint-placeholder-val="{{false}}">
 <div>
-<div style="font-size:14px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#6E6E6E">Email verified</div>
+<div style="font-size:14px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#6E6E6E">Account created</div>
 <h1 style="margin:10px 0 0;font-family:'Instrument Serif',serif;font-weight:400;font-size:60px;line-height:1;letter-spacing:-.01em">You're in.</h1>
 <sc-if value="{{isAthlete}}" hint-placeholder-val="{{true}}">
 <div>
@@ -221,7 +200,7 @@ dobHint: age !== null && !adult ? 'Common Pace is for people 18 and older for no
 dobColor: age !== null && !adult ? '#111111' : '#6E6E6E', dobRole: age !== null && !adult ? 'alert' : 'note',
 ai: !!s.ai, toggleAi: () => this.setState({ ai: !s.ai }),
 canCreate, cannotCreate: !canCreate, canLogin, cannotLogin: !canLogin, canVerify, cannotVerify: !canVerify,
-create: () => { if (canCreate) this.setState({ view: 'verify' }); },
+create: () => { if (canCreate) this.setState({ view: 'done' }); },
 verify: () => { if (canVerify) this.setState({ view: 'done' }); },
 goLogin: () => this.setState({ view: 'login' }),
 goSignup: () => this.setState({ view: 'signup' }),
