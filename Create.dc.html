@@ -91,7 +91,7 @@ a{color:inherit;text-decoration:none}
 <div style="font-weight:600;margin-bottom:10px">What's the main goal?</div>
 <div role="group" aria-label="Goal" style="display:flex;flex-wrap:wrap;gap:10px">
 <sc-for list="{{objChips}}" as="c" hint-placeholder-count="5">
-<button type="button" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="padding:10px 20px;border-radius:999px;font-size:16px;font-weight:600;min-height:44px;border:1px solid #111111;background:{{c.bg}};color:{{c.fg}}">{{c.label}}</button>
+<button type="button" data-soft onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="padding:10px 20px;border-radius:999px;font-size:16px;font-weight:600;min-height:44px;border:1px solid #111111;background:{{c.bg}};color:{{c.fg}}">{{c.label}}</button>
 </sc-for>
 </div>
 </div>
@@ -99,7 +99,7 @@ a{color:inherit;text-decoration:none}
 <div style="font-weight:600;margin-bottom:10px">Sports <span style="font-weight:400;color:#6E6E6E">(pick any)</span></div>
 <div role="group" aria-label="Sports" style="display:flex;flex-wrap:wrap;gap:10px">
 <sc-for list="{{sportChips}}" as="c" hint-placeholder-count="6">
-<button type="button" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="padding:10px 20px;border-radius:999px;font-size:16px;font-weight:600;min-height:44px;border:1px solid #111111;background:{{c.bg}};color:{{c.fg}}">{{c.label}}</button>
+<button type="button" data-soft onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="padding:10px 20px;border-radius:999px;font-size:16px;font-weight:600;min-height:44px;border:1px solid #111111;background:{{c.bg}};color:{{c.fg}}">{{c.label}}</button>
 </sc-for>
 </div>
 </div>
@@ -107,7 +107,7 @@ a{color:inherit;text-decoration:none}
 <div style="font-weight:600;margin-bottom:10px">Where should athletes be?</div>
 <div role="group" aria-label="Location type" style="display:flex;flex-wrap:wrap;gap:10px">
 <sc-for list="{{locChips}}" as="c" hint-placeholder-count="2">
-<button type="button" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="padding:10px 20px;border-radius:999px;font-size:16px;font-weight:600;min-height:44px;border:1px solid #111111;background:{{c.bg}};color:{{c.fg}}">{{c.label}}</button>
+<button type="button" data-soft onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="padding:10px 20px;border-radius:999px;font-size:16px;font-weight:600;min-height:44px;border:1px solid #111111;background:{{c.bg}};color:{{c.fg}}">{{c.label}}</button>
 </sc-for>
 </div>
 <sc-if value="{{isLocal}}" hint-placeholder-val="{{false}}">
@@ -121,7 +121,7 @@ a{color:inherit;text-decoration:none}
 <div style="font-weight:600;margin-bottom:10px">Content style you want <span style="font-weight:400;color:#6E6E6E">(pick any)</span></div>
 <div role="group" aria-label="Content style" style="display:flex;flex-wrap:wrap;gap:10px">
 <sc-for list="{{styleChips}}" as="c" hint-placeholder-count="7">
-<button type="button" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="padding:10px 20px;border-radius:999px;font-size:16px;font-weight:600;min-height:44px;border:1px solid #111111;background:{{c.bg}};color:{{c.fg}}">{{c.label}}</button>
+<button type="button" data-soft onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="padding:10px 20px;border-radius:999px;font-size:16px;font-weight:600;min-height:44px;border:1px solid #111111;background:{{c.bg}};color:{{c.fg}}">{{c.label}}</button>
 </sc-for>
 </div>
 </div>
@@ -155,7 +155,7 @@ a{color:inherit;text-decoration:none}
 <div style="font-weight:600;margin-bottom:10px">Compensation</div>
 <div role="group" aria-label="Compensation" style="display:flex;flex-wrap:wrap;gap:10px">
 <sc-for list="{{compChips}}" as="c" hint-placeholder-count="4">
-<button type="button" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="padding:10px 20px;border-radius:999px;font-size:16px;font-weight:600;min-height:44px;border:1px solid #111111;background:{{c.bg}};color:{{c.fg}}">{{c.label}}</button>
+<button type="button" data-soft onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="padding:10px 20px;border-radius:999px;font-size:16px;font-weight:600;min-height:44px;border:1px solid #111111;background:{{c.bg}};color:{{c.fg}}">{{c.label}}</button>
 </sc-for>
 </div>
 <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:16px">
@@ -186,7 +186,7 @@ a{color:inherit;text-decoration:none}
 <div style="font-weight:600;margin-bottom:10px">Usage rights</div>
 <div role="group" aria-label="Usage rights" style="display:flex;flex-wrap:wrap;gap:10px">
 <sc-for list="{{rightsChips}}" as="c" hint-placeholder-count="4">
-<button type="button" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="padding:10px 20px;border-radius:999px;font-size:16px;font-weight:600;min-height:44px;border:1px solid #111111;background:{{c.bg}};color:{{c.fg}}">{{c.label}}</button>
+<button type="button" data-soft onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="padding:10px 20px;border-radius:999px;font-size:16px;font-weight:600;min-height:44px;border:1px solid #111111;background:{{c.bg}};color:{{c.fg}}">{{c.label}}</button>
 </sc-for>
 </div>
 </div>

@@ -105,7 +105,7 @@ input,textarea{font-family:inherit}
 <div style="margin-top:20px;display:flex;align-items:center;gap:8px;background:#F4F4F2;border-radius:999px;padding:6px 6px 6px 18px">
 <label for="fq" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Describe the athlete you want</label>
 <input id="fq" type="text" value="{{q}}" onChange="{{setQ}}" placeholder="Parent runners training for a marathon" style="flex:1 1 auto;min-width:0;border:0;background:transparent;font-size:16px;color:#111111;padding:10px 0;outline-offset:4px">
-<button type="button" class="btn btns" onClick="{{find}}" style="flex:0 0 auto">Find</button>
+<button type="button" class="btn btns" data-soft onClick="{{find}}" style="flex:0 0 auto">Find</button>
 </div>
 <sc-if value="{{hasHeard}}" hint-placeholder-val="{{false}}">
 <div class="row" style="margin-top:12px;gap:6px"><span class="muted">Matching</span>
@@ -132,7 +132,7 @@ input,textarea{font-family:inherit}
 <div class="muted" style="padding-left:16px;padding-right:16px">{{g.desc}}</div>
 <div class="x" data-scroll-x="1" style="margin-top:14px;padding:0 16px 6px">
 <sc-for list="{{g.people}}" as="a" hint-placeholder-count="2">
-<div class="fcard lift" style="width:264px;border:1px solid rgba(17,17,17,.12);border-radius:18px;padding:18px;overflow:hidden;box-sizing:border-box;background:#FFFFFF">
+<div class="fcard lift" style="width:264px;border:1px solid rgba(17,17,17,.16);border-radius:18px;padding:18px;overflow:hidden;box-sizing:border-box;background:#FFFFFF">
 <div role="img" aria-label="{{a.photoAlt}}" style="view-transition-name:{{a.vt}};position:relative;margin:-18px -18px 16px;height:150px;background:#9DB1A4 url('{{a.photo}}') center/cover no-repeat"><span style="position:absolute;top:12px;right:12px;background:#FFFFFF;color:{{a.fitColor}};border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700">{{a.fitText}}</span></div>
 <div style="display:flex;justify-content:space-between;align-items:center"><span class="bibmini"><span>NO.</span><span>{{a.bib}}</span></span><span class="muted" style="font-size:13px">{{a.style}}</span></div>
 <div style="margin-top:14px;font-weight:600">{{a.name}}</div>

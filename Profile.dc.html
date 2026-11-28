@@ -82,7 +82,7 @@ h1{font-size:40px !important}
 <div style="font-weight:600;margin-bottom:10px">Primary sport <span style="font-weight:500;color:#6E6E6E">(required)</span></div>
 <div role="group" aria-label="Primary sport" style="display:flex;flex-wrap:wrap;gap:10px">
 <sc-for list="{{sports}}" as="c" hint-placeholder-count="6">
-<button type="button" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="padding:10px 20px;border-radius:999px;font-size:16px;font-weight:600;min-height:44px;border:1px solid #111111;background:{{c.bg}};color:{{c.fg}}">{{c.label}}</button>
+<button type="button" data-soft onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="padding:10px 20px;border-radius:999px;font-size:16px;font-weight:600;min-height:44px;border:1px solid #111111;background:{{c.bg}};color:{{c.fg}}">{{c.label}}</button>
 </sc-for>
 </div>
 </div>
@@ -94,7 +94,7 @@ h1{font-size:40px !important}
 <div style="font-weight:600;margin-bottom:10px">Goals <span style="font-weight:400;color:#6E6E6E">(pick any)</span></div>
 <div role="group" aria-label="Goals" style="display:flex;flex-wrap:wrap;gap:10px">
 <sc-for list="{{goalChips}}" as="c" hint-placeholder-count="5">
-<button type="button" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="padding:10px 20px;border-radius:999px;font-size:16px;font-weight:600;min-height:44px;border:1px solid #111111;background:{{c.bg}};color:{{c.fg}}">{{c.label}}</button>
+<button type="button" data-soft onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="padding:10px 20px;border-radius:999px;font-size:16px;font-weight:600;min-height:44px;border:1px solid #111111;background:{{c.bg}};color:{{c.fg}}">{{c.label}}</button>
 </sc-for>
 </div>
 </div>
@@ -102,7 +102,7 @@ h1{font-size:40px !important}
 <div style="font-weight:600;margin-bottom:10px">Interests <span style="font-weight:400;color:#6E6E6E">(pick any)</span></div>
 <div role="group" aria-label="Interests" style="display:flex;flex-wrap:wrap;gap:10px">
 <sc-for list="{{interestChips}}" as="c" hint-placeholder-count="6">
-<button type="button" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="padding:10px 20px;border-radius:999px;font-size:16px;font-weight:600;min-height:44px;border:1px solid #111111;background:{{c.bg}};color:{{c.fg}}">{{c.label}}</button>
+<button type="button" data-soft onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="padding:10px 20px;border-radius:999px;font-size:16px;font-weight:600;min-height:44px;border:1px solid #111111;background:{{c.bg}};color:{{c.fg}}">{{c.label}}</button>
 </sc-for>
 </div>
 </div>
@@ -123,7 +123,7 @@ h1{font-size:40px !important}
 <div style="font-weight:600">What sets you apart <span style="font-weight:500;color:#6E6E6E">(pick up to 3)</span></div>
 <div style="margin-top:4px;font-size:14px;color:#6E6E6E">The things that make you, you. Businesses can search by these.</div>
 <div role="group" aria-label="What sets you apart" style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px">
-<sc-for list="{{traitChips}}" as="c" hint-placeholder-count="12"><button type="button" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="padding:9px 16px;border-radius:999px;font-size:15px;font-weight:600;min-height:44px;border:1px solid {{c.border}};background:{{c.bg}};color:{{c.fg}}">{{c.label}}</button></sc-for>
+<sc-for list="{{traitChips}}" as="c" hint-placeholder-count="12"><button type="button" data-soft onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="padding:9px 16px;border-radius:999px;font-size:15px;font-weight:600;min-height:44px;border:1px solid {{c.border}};background:{{c.bg}};color:{{c.fg}}">{{c.label}}</button></sc-for>
 </div>
 <div style="margin-top:10px;display:flex;gap:8px;align-items:center">
 <label for="trc" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Add your own</label>
@@ -140,7 +140,7 @@ h1{font-size:40px !important}
 <div style="margin-top:32px">
 <div style="font-weight:600">How you sound <span style="font-weight:500;color:#6E6E6E">(pick up to 2)</span></div>
 <div role="group" aria-label="How you sound" style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px">
-<sc-for list="{{toneChips}}" as="c" hint-placeholder-count="6"><button type="button" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="padding:9px 16px;border-radius:999px;font-size:15px;font-weight:600;min-height:44px;border:1px solid {{c.border}};background:{{c.bg}};color:{{c.fg}}">{{c.label}}</button></sc-for>
+<sc-for list="{{toneChips}}" as="c" hint-placeholder-count="6"><button type="button" data-soft onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="padding:9px 16px;border-radius:999px;font-size:15px;font-weight:600;min-height:44px;border:1px solid {{c.border}};background:{{c.bg}};color:{{c.fg}}">{{c.label}}</button></sc-for>
 </div>
 </div>
 <div style="margin-top:32px">
@@ -166,7 +166,7 @@ h1{font-size:40px !important}
 <div style="margin-top:6px;font-size:14px;color:#6E6E6E">Short answers help businesses see your personality.</div>
 <div role="group" aria-label="Prompts" style="margin-top:14px;display:flex;flex-wrap:wrap;gap:10px">
 <sc-for list="{{promptChips}}" as="c" hint-placeholder-count="6">
-<button type="button" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="padding:10px 18px;border-radius:999px;font-size:15px;font-weight:600;min-height:44px;border:1px solid #111111;background:{{c.bg}};color:{{c.fg}}">{{c.label}}</button>
+<button type="button" data-soft onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="padding:10px 18px;border-radius:999px;font-size:15px;font-weight:600;min-height:44px;border:1px solid #111111;background:{{c.bg}};color:{{c.fg}}">{{c.label}}</button>
 </sc-for>
 </div>
 <sc-for list="{{promptRows}}" as="p" hint-placeholder-count="2">
@@ -400,7 +400,7 @@ h1{font-size:40px !important}
 <div style="font-weight:600;margin-bottom:10px">Businesses you'd like to hear from <span style="font-weight:400;color:#6E6E6E">(optional)</span></div>
 <div role="group" aria-label="Categories" style="display:flex;flex-wrap:wrap;gap:10px">
 <sc-for list="{{catChips}}" as="c" hint-placeholder-count="7">
-<button type="button" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="padding:10px 20px;border-radius:999px;font-size:16px;font-weight:600;min-height:44px;border:1px solid #111111;background:{{c.bg}};color:{{c.fg}}">{{c.label}}</button>
+<button type="button" data-soft onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="padding:10px 20px;border-radius:999px;font-size:16px;font-weight:600;min-height:44px;border:1px solid #111111;background:{{c.bg}};color:{{c.fg}}">{{c.label}}</button>
 </sc-for>
 </div>
 </div>
@@ -408,7 +408,7 @@ h1{font-size:40px !important}
 <div style="font-weight:600;margin-bottom:10px">Availability</div>
 <div role="group" aria-label="Availability" style="display:flex;flex-wrap:wrap;gap:10px">
 <sc-for list="{{availChips}}" as="c" hint-placeholder-count="3">
-<button type="button" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="padding:10px 20px;border-radius:999px;font-size:16px;font-weight:600;min-height:44px;border:1px solid #111111;background:{{c.bg}};color:{{c.fg}}">{{c.label}}</button>
+<button type="button" data-soft onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="padding:10px 20px;border-radius:999px;font-size:16px;font-weight:600;min-height:44px;border:1px solid #111111;background:{{c.bg}};color:{{c.fg}}">{{c.label}}</button>
 </sc-for>
 </div>
 </div>
@@ -416,7 +416,7 @@ h1{font-size:40px !important}
 <div style="font-weight:600;margin-bottom:10px">Visibility</div>
 <div role="group" aria-label="Visibility" style="display:flex;flex-wrap:wrap;gap:10px">
 <sc-for list="{{visChips}}" as="c" hint-placeholder-count="2">
-<button type="button" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="padding:10px 20px;border-radius:999px;font-size:16px;font-weight:600;min-height:44px;border:1px solid #111111;background:{{c.bg}};color:{{c.fg}}">{{c.label}}</button>
+<button type="button" data-soft onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="padding:10px 20px;border-radius:999px;font-size:16px;font-weight:600;min-height:44px;border:1px solid #111111;background:{{c.bg}};color:{{c.fg}}">{{c.label}}</button>
 </sc-for>
 </div>
 <div style="margin-top:8px;font-size:14px;color:#6E6E6E">Public profiles appear in business search. Invite-only profiles can be opened only through your link.</div>

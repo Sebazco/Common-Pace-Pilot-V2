@@ -183,7 +183,7 @@ input,textarea{font-family:inherit}
 <sc-if value="{{resultsOpen}}" hint-placeholder-val="{{false}}"><div class="fold-b">
 <sc-if value="{{noDone}}" hint-placeholder-val="{{false}}"><p class="muted" style="margin:10px 0 0">No race results yet. Add them in your profile.</p></sc-if>
 <sc-for list="{{doneRows}}" as="d" hint-placeholder-count="2">
-<button type="button" onClick="{{d.pick}}" style="width:100%;display:flex;justify-content:space-between;align-items:baseline;gap:12px;background:none;border:0;border-bottom:1px solid rgba(17,17,17,.1);padding:14px 0;text-align:left;color:#111111;min-height:52px">
+<button type="button" data-soft onClick="{{d.pick}}" style="width:100%;display:flex;justify-content:space-between;align-items:baseline;gap:12px;background:none;border:0;border-bottom:1px solid rgba(17,17,17,.1);padding:14px 0;text-align:left;color:#111111;min-height:52px">
 <span><span style="font-weight:600;display:block">{{d.name}}</span><span class="muted">{{d.dateText}}</span></span>
 <span class="clock" style="font-size:22px">{{d.result}}</span>
 </button>

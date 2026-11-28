@@ -105,7 +105,7 @@ input,textarea{font-family:inherit}
 <div style="margin-top:20px;display:flex;align-items:center;gap:8px;background:#F4F4F2;border-radius:999px;padding:6px 6px 6px 18px">
 <label for="fq" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Describe the athlete you want</label>
 <input id="fq" type="text" value="{{q}}" onChange="{{setQ}}" placeholder="Parent runners training for a marathon" style="flex:1 1 auto;min-width:0;border:0;background:transparent;font-size:16px;color:#111111;padding:10px 0;outline-offset:4px">
-<button type="button" class="btn btns" onClick="{{find}}" style="flex:0 0 auto">Find</button>
+<button type="button" class="btn btns" data-soft onClick="{{find}}" style="flex:0 0 auto">Find</button>
 </div>
 <sc-if value="{{hasHeard}}" hint-placeholder-val="{{false}}">
 <div class="row" style="margin-top:12px;gap:6px"><span class="muted">Matching</span>
@@ -132,7 +132,7 @@ input,textarea{font-family:inherit}
 <div class="muted" style="">{{g.desc}}</div>
 <div class="fgrid" data-scroll-x="1" style="margin-top:14px;">
 <sc-for list="{{g.people}}" as="a" hint-placeholder-count="2">
-<div class="fcard lift" style="width:auto;border:1px solid rgba(17,17,17,.12);border-radius:18px;padding:18px;overflow:hidden;box-sizing:border-box;background:#FFFFFF">
+<div class="fcard lift" style="width:auto;border:1px solid rgba(17,17,17,.16);border-radius:18px;padding:18px;overflow:hidden;box-sizing:border-box;background:#FFFFFF">
 <div role="img" aria-label="{{a.photoAlt}}" style="view-transition-name:{{a.vt}};position:relative;margin:-18px -18px 16px;height:170px;background:#9DB1A4 url('{{a.photo}}') center/cover no-repeat"><span style="position:absolute;top:12px;right:12px;background:#FFFFFF;color:{{a.fitColor}};border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700">{{a.fitText}}</span></div>
 <div style="display:flex;justify-content:space-between;align-items:center"><span class="bibmini"><span>NO.</span><span>{{a.bib}}</span></span><span class="muted" style="font-size:13px">{{a.style}}</span></div>
 <div style="margin-top:14px;font-weight:600">{{a.name}}</div>
@@ -140,7 +140,7 @@ input,textarea{font-family:inherit}
 <sc-if value="{{a.hasMiss}}" hint-placeholder-val="{{false}}"><div style="margin-top:8px;font-size:13px;line-height:1.35"><div class="gtext" style="font-weight:600">{{a.hitText}}</div><div style="color:#8A8A8A">{{a.missText}}</div></div></sc-if>
 <div style="margin-top:14px;display:flex;gap:8px;align-items:baseline"><span class="dot" style="transform:translateY(-1px)"></span><span><span style="font-weight:600">{{a.goal}}</span><span class="muted" style="display:block">{{a.raceText}}</span></span></div>
 <svg viewBox="0 0 220 34" aria-hidden="true" style="margin-top:12px;width:100%;height:30px;display:block"><path d="{{a.spark}}" fill="none" stroke="#C8C8C8" stroke-width="1.5" stroke-linejoin="round"/><circle cx="{{a.gx}}" cy="{{a.gy}}" r="3.5" fill="#3D6B52"/></svg>
-<div class="row" style="margin-top:14px;gap:14px"><a class="btn btns" href="{{a.backHref}}">Make an offer</a><button type="button" class="lnk" onClick="{{a.peek}}" style="font-size:14px">View season</button></div>
+<div class="row" style="margin-top:14px;gap:14px"><a class="btn btns" href="{{a.backHref}}">Make an offer</a><button type="button" class="lnk" data-soft onClick="{{a.peek}}" style="font-size:14px">View season</button></div>
 </div>
 </sc-for>
 </div>
@@ -148,9 +148,9 @@ input,textarea{font-family:inherit}
 </sc-for>
 </div></div>
 <sc-if value="{{peekOpen}}" hint-placeholder-val="{{false}}">
-<div class="pk-back" onClick="{{closePeek}}" aria-hidden="true"></div>
+<div class="pk-back" data-soft onClick="{{closePeek}}" aria-hidden="true"></div>
 <aside class="pk" role="dialog" aria-modal="true" aria-label="{{pk.name}}'s season">
-<div role="img" aria-label="{{pk.photoAlt}}" style="position:relative;height:260px;background:#9DB1A4 url('{{pk.photo}}') center/cover no-repeat"><button type="button" onClick="{{closePeek}}" aria-label="Close" style="position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:#FFFFFF;color:#111111;font-size:22px;line-height:1;box-shadow:0 1px 4px rgba(0,0,0,.18)">&times;</button></div>
+<div role="img" aria-label="{{pk.photoAlt}}" style="position:relative;height:260px;background:#9DB1A4 url('{{pk.photo}}') center/cover no-repeat"><button type="button" data-soft onClick="{{closePeek}}" aria-label="Close" style="position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:#FFFFFF;color:#111111;font-size:22px;line-height:1;box-shadow:0 1px 4px rgba(0,0,0,.18)">&times;</button></div>
 <div style="padding:22px 28px 32px">
 <span class="bibmini"><span>NO.</span><span>{{pk.bib}}</span></span>
 <h2 class="h2" style="margin-top:12px">{{pk.name}}</h2>
