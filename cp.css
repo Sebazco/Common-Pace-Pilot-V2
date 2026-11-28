@@ -108,8 +108,31 @@ html body .lnk:hover, html body .link:hover { text-underline-offset: 5px; }
 .ticket::before, .ticket::after { content: ""; position: absolute; top: calc(var(--notch, 190px) - 11px); width: 22px; height: 22px; border-radius: 50%; background: var(--page, #FFFFFF); z-index: 3; }
 .ticket::before { left: -11px; } .ticket::after { right: -11px; }
 .ticket .perf { border-top: 2px dashed rgba(17, 17, 17, .14); }
+.ticket .perfph { border-bottom: 2px dashed rgba(244, 244, 242, .9); box-sizing: border-box; }
 
 /* How it works as a course: aid-station dots on a line, the last one a green finish */
 .cstep { position: relative; border-top: 2px solid rgba(255, 255, 255, .2) !important; padding-top: 28px !important; }
 .cstep::before { content: ""; position: absolute; top: -8px; left: 0; width: 14px; height: 14px; border-radius: 50%; background: #111111; border: 2px solid #FFFFFF; box-sizing: border-box; }
 .cstep:last-child::before { background: #3D6B52; border-color: #3D6B52; box-shadow: 0 0 0 4px rgba(61, 107, 82, .35); }
+
+/* Test-tasks shortcut: a quiet frosted chip so it never competes with the page's own buttons */
+html body .pilot-back { min-height: 32px; padding: 6px 12px; font-size: 12px; background: rgba(255, 255, 255, .72); color: #111111; border: 1px solid rgba(17, 17, 17, .12); box-shadow: 0 4px 14px rgba(17, 17, 17, .08); -webkit-backdrop-filter: saturate(180%) blur(12px); backdrop-filter: saturate(180%) blur(12px); opacity: .9; transition: opacity .15s ease; }
+html body .pilot-back:hover { opacity: 1; }
+
+/* Messages: bubbles with a tail corner settle in as they appear */
+@keyframes cp-bub { from { opacity: 0; transform: translateY(6px) scale(.98); } }
+@media (prefers-reduced-motion: no-preference) { .bubl { animation: cp-bub .28s cubic-bezier(.2, .7, .2, 1) both; } }
+.bubl { line-height: 1.4; overflow-wrap: anywhere; }
+
+/* Report bars draw in from the start line when they scroll into view */
+@keyframes cp-bar { from { transform: scaleX(0); } }
+.barfill { transform-origin: 0 50%; }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) { .barfill { animation: cp-bar linear both; animation-timeline: view(); animation-range: entry 10% cover 35%; } }
+}
+
+/* Goal-deal card: a faint course line runs behind it toward a green finish */
+.goalcard { position: relative; overflow: hidden; isolation: isolate; }
+.goalcard::before { content: ""; position: absolute; right: -10px; bottom: -6px; width: 320px; height: 90px; z-index: -1; opacity: .55; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 90'%3E%3Cpath d='M0 70 C40 40 70 85 110 60 S180 30 220 52 S280 70 300 40' fill='none' stroke='%23FFFFFF' stroke-opacity='.28' stroke-width='2' stroke-dasharray='3 6' stroke-linecap='round'/%3E%3Ccircle cx='300' cy='40' r='6' fill='%233D6B52'/%3E%3C/svg%3E") no-repeat right bottom / contain; }
+@media (min-width: 760px) { .goalcard::before { right: 200px; bottom: 4px; } }

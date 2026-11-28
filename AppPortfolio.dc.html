@@ -33,10 +33,10 @@ a{color:inherit;text-decoration:none}
 <p style="margin:8px 0 0;color:#3A3A3A;font-size:15px">Sample portfolio. Every number says who reported it. Nothing is estimated unless it's labeled that way.</p>
 
 <div style="margin-top:18px;display:flex;flex-wrap:wrap;gap:10px">
-<div style="flex:1 1 150px;background:#F4F4F2;border-radius:20px;padding:16px;box-sizing:border-box"><div style="font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#6E6E6E">Completed</div><div style="font-family:'Instrument Serif',serif;font-size:40px;line-height:1.05">3</div></div>
-<div style="flex:1 1 150px;background:#F4F4F2;border-radius:20px;padding:16px;box-sizing:border-box"><div style="font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#6E6E6E">On time</div><div style="font-family:'Instrument Serif',serif;font-size:40px;line-height:1.05">100%</div></div>
-<div style="flex:1 1 150px;background:#F4F4F2;border-radius:20px;padding:16px;box-sizing:border-box"><div style="font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#6E6E6E">Repeat partners</div><div style="font-family:'Instrument Serif',serif;font-size:40px;line-height:1.05">1</div></div>
-<div style="flex:1 1 150px;background:#F4F4F2;color:#111111;border-radius:20px;padding:16px;box-sizing:border-box"><div style="font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#6E6E6E">Deliverables</div><div style="font-family:'Instrument Serif',serif;font-size:40px;line-height:1.05">11</div></div>
+<div style="flex:1 1 150px;background:#F4F4F2;border-radius:20px;padding:16px;box-sizing:border-box"><div class="racelabel" style="font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#6E6E6E">Completed</div><div class="racefig" style="font-size:40px;line-height:1.05">3</div></div>
+<div style="flex:1 1 150px;background:#F4F4F2;border-radius:20px;padding:16px;box-sizing:border-box"><div class="racelabel" style="font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#6E6E6E">On time</div><div class="racefig" style="font-size:40px;line-height:1.05">100%</div></div>
+<div style="flex:1 1 150px;background:#F4F4F2;border-radius:20px;padding:16px;box-sizing:border-box"><div class="racelabel" style="font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#6E6E6E">Repeat partners</div><div class="racefig" style="font-size:40px;line-height:1.05">1</div></div>
+<div style="flex:1 1 150px;background:#F4F4F2;color:#111111;border-radius:20px;padding:16px;box-sizing:border-box"><div class="racelabel" style="font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#6E6E6E">Deliverables</div><div class="racefig" style="font-size:40px;line-height:1.05">11</div></div>
 </div>
 
 <div role="group" aria-label="Choose a partnership" style="margin-top:22px;display:flex;flex-direction:column;gap:8px">
@@ -58,7 +58,7 @@ a{color:inherit;text-decoration:none}
 <div style="margin-top:16px;border-top:1px solid rgba(17,17,17,.14)">
 <sc-for list="{{metrics}}" as="m" hint-placeholder-count="4">
 <div style="display:flex;align-items:center;gap:10px;padding:14px 0;border-bottom:1px solid rgba(17,17,17,.14)">
-<div style="flex:1 1 auto;min-width:0"><div style="font-weight:600;font-size:15px">{{m.label}}</div><div style="font-family:'Instrument Serif',serif;font-size:30px;line-height:1.05">{{m.value}}</div></div>
+<div style="flex:1 1 auto;min-width:0"><div style="font-weight:600;font-size:15px">{{m.label}}</div><div class="racefig" style="font-size:{{m.vsize}};color:{{m.vcol}};line-height:1.05">{{m.value}}</div></div>
 <span style="flex:0 0 auto;border:1px {{m.border}} #111111;border-radius:999px;padding:3px 12px;font-size:12px;font-weight:600;background:{{m.bg}};color:{{m.fg}}">{{m.source}}</span>
 </div>
 </sc-for>
@@ -70,7 +70,7 @@ a{color:inherit;text-decoration:none}
 <sc-for list="{{bars}}" as="b" hint-placeholder-count="3">
 <div>
 <div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:4px"><span>{{b.name}}</span><span style="font-weight:600">{{b.value}}</span></div>
-<div style="height:12px;border-radius:999px;background:#F4F4F2;overflow:hidden"><div style="height:12px;background:#111111;width:{{b.pct}}"></div></div>
+<div style="height:6px;border-radius:999px;background:#ECECEA;overflow:hidden"><div class="barfill" style="height:6px;border-radius:999px;background:#111111;width:{{b.pct}}"></div></div>
 </div>
 </sc-for>
 </div>
@@ -120,7 +120,7 @@ if (src === 'Platform-tracked') return { bg: '#111111', fg: '#FFFFFF', border: '
 if (src === 'Athlete-reported') return { bg: 'transparent', fg: '#111111', border: 'solid' };
 return { bg: '#F4F4F2', fg: '#111111', border: 'dashed' };
 };
-const metrics = cur.metrics.map((m) => ({ label: m.label, value: m.value, source: m.src, ...style(m.src) }));
+const metrics = cur.metrics.map((m) => { const num = /\d/.test(m.value); return { label: m.label, value: m.value, source: m.src, vsize: num ? '30px' : '18px', vcol: num ? '#111111' : '#6E6E6E', ...style(m.src) }; });
 const max = Math.max(...cur.bars.map((b) => b.n));
 const bars = cur.bars.map((b) => ({ name: b.name, value: b.n.toLocaleString('en-US'), pct: Math.round((b.n / max) * 100) + '%' }));
 return { cur, list, metrics, bars };
