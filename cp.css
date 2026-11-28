@@ -142,3 +142,6 @@ html body .pilot-back:hover { opacity: 1; }
 .finishtape::before, .finishtape::after { content: ""; flex: 1 1 0; height: 10px;
   background: repeating-linear-gradient(90deg, #111111 0 10px, transparent 10px 20px) top / 100% 5px no-repeat, repeating-linear-gradient(90deg, transparent 0 10px, #111111 10px 20px) bottom / 100% 5px no-repeat; }
 .finishtape span { font-family: 'Barlow Condensed', 'Hanken Grotesk', system-ui, sans-serif; font-weight: 700; font-size: 15px; letter-spacing: .3em; text-transform: uppercase; }
+
+/* Sign-up photo panel stays in view while the form scrolls */
+@media (min-width: 981px) { .au-brand { position: sticky !important; top: 0; height: 100vh; height: 100dvh; min-height: 520px; align-self: flex-start; } }
