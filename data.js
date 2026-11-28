@@ -86,28 +86,30 @@
   ];
 
   var campaigns = [
-    { id: 1, biz: '[Local running store]', title: 'Fall long-run series: honest shoe reviews', sports: ['Running', 'Trail'], comp: 'Product + cash', compKeys: ['Cash', 'Product'], compDetail: '$300 plus one pair of shoes', location: '[City, State]', due: 'Dec 20', deliver: '2 videos, 3 stories', usage: 'Store may repost for 90 days', match: 'Strong',
+    { id: 1, biz: '[Local running store]', bizLocation: '[Neighborhood A], [City, State]', title: 'Fall long-run series: honest shoe reviews', sports: ['Running', 'Trail'], comp: 'Product + cash', compKeys: ['Cash', 'Product'], compDetail: '$300 plus one pair of shoes', location: '[City, State]', due: 'Dec 20', deliver: '2 videos, 3 stories', usage: 'Store may repost for 90 days', match: 'Strong',
       photo: photo('1590333748338-d629e4564ad9'), photoAlt: 'Runners on an asphalt road in daylight',
       reasons: [{ k: 'Content fit', v: 'Strong. Gear reviews on your profile.' }, { k: 'Audience fit', v: 'Strong. Recreational runners.' }, { k: 'Location fit', v: 'Strong. Same city.' }, { k: 'Timing fit', v: 'Runs through your marathon build.' }],
       items: [{ name: 'Video 1: first impressions', due: 'Dec 6' }, { name: 'Story set 1', due: 'Dec 8' }, { name: 'Story set 2', due: 'Dec 14' }, { name: 'Video 2: 40-mile review', due: 'Dec 20' }] },
-    { id: 2, biz: '[Recovery studio]', title: 'Marathon recovery week', sports: ['Running'], comp: 'Product', compKeys: ['Product'], compDetail: 'Three recovery sessions (about $180 value)', location: '[City, State]', due: 'Dec 5', deliver: '1 video, 2 stories', usage: 'Studio may repost for 60 days', match: 'Good',
+    { id: 2, biz: '[Recovery studio]', bizLocation: '[Neighborhood B], [City, State]', title: 'Marathon recovery week', sports: ['Running'], comp: 'Product', compKeys: ['Product'], compDetail: 'Three recovery sessions (about $180 value)', location: '[City, State]', due: 'Dec 5', deliver: '1 video, 2 stories', usage: 'Studio may repost for 60 days', match: 'Good',
       photo: photo('1519824145371-296894a0daa9'), photoAlt: 'A massage therapist working on a client’s back',
       reasons: [{ k: 'Content fit', v: 'Good. Recovery posts on your profile.' }, { k: 'Audience fit', v: 'Good. Marathon training audience.' }, { k: 'Location fit', v: 'Strong. Same city.' }, { k: 'Timing fit', v: 'Starts the week after your race.' }],
       items: [{ name: 'Session 1 story', due: 'Nov 26' }, { name: 'Recovery video', due: 'Dec 1' }, { name: 'Session 3 story', due: 'Dec 5' }] },
-    { id: 3, biz: '[Sports nutrition company]', title: 'Race-week fueling diary', sports: ['Running', 'Triathlon'], comp: 'Cash + product', compKeys: ['Cash', 'Product'], compDetail: '$200 plus a month of fuel', location: 'Remote', due: 'Jan 15', deliver: '4 stories, 1 post', usage: 'Company may repost for 30 days', match: 'Good',
+    { id: 3, biz: '[Sports nutrition company]', bizLocation: '[City, State] \u00b7 Ships nationwide', title: 'Race-week fueling diary', sports: ['Running', 'Triathlon'], comp: 'Cash + product', compKeys: ['Cash', 'Product'], compDetail: '$200 plus a month of fuel', location: 'Remote', due: 'Jan 15', deliver: '4 stories, 1 post', usage: 'Company may repost for 30 days', match: 'Good',
       photo: photo('1519703936-c4a3b3eb88e4'), photoAlt: 'Black and white photo of runners in a marathon',
       reasons: [{ k: 'Content fit', v: 'Good. Race recaps on your profile.' }, { k: 'Audience fit', v: 'Good. Endurance audience.' }, { k: 'Location fit', v: 'Not location-specific.' }, { k: 'Timing fit', v: 'Fits your next race week.' }],
       items: [{ name: 'Story: what I eat 3 days out', due: 'Dec 10' }, { name: 'Story: race-morning breakfast', due: 'Dec 13' }, { name: 'Story: mid-race fueling', due: 'Dec 13' }, { name: 'Story: recovery meal', due: 'Dec 14' }, { name: 'Post: full fueling recap', due: 'Jan 15' }] },
-    { id: 4, biz: '[Neighborhood coffee shop]', title: 'Saturday run club host', sports: ['Running'], comp: 'Cash', compKeys: ['Cash'], compDetail: '$100 a month plus coffee for the club', location: '[Neighborhood A], [City]', due: 'Feb 28', deliver: '4 group runs, 1 post a month', usage: 'Shop may repost for 30 days', match: 'Good',
+    { id: 4, biz: '[Neighborhood coffee shop]', bizLocation: '[Neighborhood A], [City, State]', title: 'Saturday run club host', sports: ['Running'], comp: 'Cash', compKeys: ['Cash'], compDetail: '$100 a month plus coffee for the club', location: '[Neighborhood A], [City]', due: 'Feb 28', deliver: '4 group runs, 1 post a month', usage: 'Shop may repost for 30 days', match: 'Good',
       photo: photo('1495474472287-4d71bcdd2085'), photoAlt: 'Three people holding coffee cups',
       reasons: [{ k: 'Content fit', v: 'Good. Community posts on your profile.' }, { k: 'Audience fit', v: 'Strong. Local runners.' }, { k: 'Location fit', v: 'Strong. Same neighborhood.' }, { k: 'Timing fit', v: 'Saturdays, December to February.' }],
       items: [{ name: 'December club run from the shop', due: 'Dec 13' }, { name: 'December post', due: 'Dec 31' }, { name: 'January club run from the shop', due: 'Jan 10' }, { name: 'January post', due: 'Jan 31' }] },
-    { id: 5, biz: '[Trail shoe company]', title: 'Winter trail test', sports: ['Trail'], comp: 'Product + cash', compKeys: ['Cash', 'Product'], compDetail: '$250 plus one pair of trail shoes', location: 'Remote', due: 'Feb 28', deliver: '1 review video, race-day post', usage: 'Company may repost for 90 days', match: 'Fair',
+    { id: 5, biz: '[Trail shoe company]', bizLocation: '[City, State] \u00b7 Ships nationwide', title: 'Winter trail test', sports: ['Trail'], comp: 'Product + cash', compKeys: ['Cash', 'Product'], compDetail: '$250 plus one pair of trail shoes', location: 'Remote', due: 'Feb 28', deliver: '1 review video, race-day post', usage: 'Company may repost for 90 days', match: 'Fair',
       photo: photo('1530143311094-34d807799e8f'), photoAlt: 'A runner on a mountain trail',
       reasons: [{ k: 'Content fit', v: 'Fair. Few trail posts yet.' }, { k: 'Audience fit', v: 'Fair. Trail overlap unknown.' }, { k: 'Location fit', v: 'Not location-specific.' }, { k: 'Timing fit', v: 'Winter trail season.' }],
       items: [{ name: 'First-run impressions story', due: 'Jan 10' }, { name: 'Review video after 50 miles', due: 'Feb 7' }, { name: 'Race-day post', due: 'Feb 28' }] }
   ];
   campaigns.forEach(function (c) {
+    c.initial = c.biz.replace(/[\[\]]/g, '').trim().charAt(0).toUpperCase();
+    c.where = c.location === 'Remote' ? 'Remote, any city' : 'In person, ' + c.location;
     c.terms = [{ k: 'Compensation', v: c.compDetail }, { k: 'Deliverables', v: c.deliver }, { k: 'Deadline', v: c.due }, { k: 'Usage rights', v: c.usage }].concat(std);
   });
 
