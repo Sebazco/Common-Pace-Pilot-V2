@@ -41,7 +41,7 @@ a{color:inherit;text-decoration:none}
 <div style="margin-top:14px;background:#3D6B52;color:#FFFFFF;border-radius:20px;padding:16px;box-sizing:border-box">
 <div style="font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase">Mutual interest</div>
 <div style="margin-top:2px;font-family:'Instrument Serif',serif;font-size:24px;line-height:1.1">Athlete No. {{mutualNo}} is already interested in your campaign.</div>
-<div style="margin-top:12px;display:flex;gap:8px"><a href="AppMessages.dc.html" style="background:#FFFFFF;color:#111111;padding:12px 20px;border-radius:999px;font-size:15px;font-weight:600">Start a conversation</a><button type="button" onClick="{{dismissMutual}}" style="background:none;border:1.5px solid #FFFFFF;color:#FFFFFF;border-radius:999px;padding:10px 18px;font-size:15px;font-weight:600;min-height:44px">Later</button></div>
+<div style="margin-top:12px;display:flex;gap:8px"><a href="AppDeals.dc.html" style="background:#FFFFFF;color:#111111;padding:12px 20px;border-radius:999px;font-size:15px;font-weight:600">Start a conversation</a><button type="button" onClick="{{dismissMutual}}" style="background:none;border:1.5px solid #FFFFFF;color:#FFFFFF;border-radius:999px;padding:10px 18px;font-size:15px;font-weight:600;min-height:44px">Later</button></div>
 </div>
 </sc-if>
 
@@ -128,7 +128,7 @@ a{color:inherit;text-decoration:none}
 <div style="flex:1 1 auto;min-width:0"><div style="font-weight:700">No. {{p.no}}</div><div style="font-size:13px;color:#3A3A3A">{{p.sport}} &middot; {{p.city}}</div></div>
 <sc-if value="{{showSavedActions}}" hint-placeholder-val="{{true}}"><div style="display:flex;align-items:center"><button type="button" onClick="{{p.invite}}" style="background:#111111;color:#FFFFFF;border:0;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600;min-height:44px">Invite</button><button type="button" onClick="{{p.remove}}" style="background:none;border:0;padding:8px;font-size:13px;font-weight:600;text-decoration:underline;color:#111111;min-height:44px">Remove</button></div></sc-if>
 <sc-if value="{{showInvitedNote}}" hint-placeholder-val="{{false}}"><span style="border:1px dashed #111111;border-radius:999px;padding:3px 12px;font-size:12px;font-weight:600">Waiting for reply</span></sc-if>
-<sc-if value="{{showAppActions}}" hint-placeholder-val="{{false}}"><a href="AppMessages.dc.html" style="background:#111111;color:#FFFFFF;border-radius:999px;padding:10px 18px;font-size:14px;font-weight:600">Review</a></sc-if>
+<sc-if value="{{showAppActions}}" hint-placeholder-val="{{false}}"><a href="AppDeals.dc.html" style="background:#111111;color:#FFFFFF;border-radius:999px;padding:10px 18px;font-size:14px;font-weight:600">Review</a></sc-if>
 </div>
 </sc-for>
 </div>
@@ -155,7 +155,7 @@ const raw = [
 { no: '09', sport: 'Trail running', city: '[City]', tone: '#9DB1A4', applied: false, raceVerified: true, c: 66, a: 62, l: 85, b: 60, tags: ['Community'], audience: 'Local trail group, about 1,200 followers (athlete-reported)', nextRace: 'Winter Trail 30K, Feb 7', evidence: '1 linked post and 4 race-verified results', why: ['Mostly community posts, few reviews', 'Small audience overlap', 'Same region as your campaign', 'Racing near the end of your campaign'] },
 { no: '18', sport: 'Cycling', city: '[City]', tone: '#C9D6CD', applied: false, raceVerified: false, c: 55, a: 50, l: 40, b: 80, tags: ['Gear reviews'], audience: 'Cyclists, about 900 followers (athlete-reported)', nextRace: 'No races listed', evidence: '1 linked post. No verified race results yet', why: ['Reviews are cycling gear, not running', 'Little runner audience overlap', 'Outside your area', 'No race on the calendar yet'] }
 ];
-const all = raw.map((r) => ({ ...r, score: Math.round(r.c * 0.35 + r.a * 0.25 + r.l * 0.2 + r.b * 0.2) })).map((r) => ({ ...r, fit: r.score >= 85 ? 'Strong' : r.score >= 70 ? 'Good' : 'Fair', fitColor: r.score >= 85 ? '#3D6B52' : '#6E6E6E' })).sort((x, y) => y.score - x.score);
+const all = raw.map((r) => ({ ...r, score: Math.round(r.c * 0.35 + r.a * 0.25 + r.l * 0.2 + r.b * 0.2) })).map((r) => ({ ...r, fit: r.score >= 85 ? 'Strong' : r.score >= 70 ? 'Good' : 'Fair', fitColor: r.score >= 85 ? '#111111' : '#6E6E6E' })).sort((x, y) => y.score - x.score);
 const filtered = all.filter((r) => s.filter === 'All athletes' || r.applied);
 const cur = filtered[s.idx];
 const stText = (no) => (s.status[no] === 'saved' ? 'Saved' : (s.status[no] === 'invited' ? 'Invited' : (s.status[no] === 'passed' ? 'Passed' : '')));

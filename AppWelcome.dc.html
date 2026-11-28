@@ -22,21 +22,26 @@ a{color:inherit;text-decoration:none}
 </style>
 </helmet>
 <div style="position:relative;width:390px;height:844px;overflow:hidden;background:#FFFFFF;color:#111111;font-family:'Hanken Grotesk',system-ui,sans-serif;font-size:16px;line-height:1.45;display:flex;flex-direction:column">
-<div style="flex:0 0 auto;padding:28px 20px 0">
-<a href="AppWelcome.dc.html" style="display:flex;align-items:center;gap:10px"><svg width="32" height="32" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="8" fill="#111111"/><path d="M9.5 27 L17.5 9" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/><path d="M18.5 27 L26.5 9" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/></svg><span style="font-weight:700;font-size:14px;letter-spacing:.14em;text-transform:uppercase">Common Pace</span></a>
-<div style="margin-top:28px;font-weight:600;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#6E6E6E">Endurance sponsorship marketplace</div>
-<h1 style="margin:10px 0 0;font-family:'Instrument Serif',serif;font-weight:400;font-size:52px;line-height:.98;letter-spacing:-.025em">Get backed for the miles you put in.</h1>
-<p style="margin:14px 0 0;color:#3A3A3A;font-size:16px">Runners, triathletes, cyclists and swimmers meet businesses that want real stories, not just big follower counts.</p>
+<div role="img" aria-label="Three runners in silhouette on a road at sunset" style="flex:0 0 auto;position:relative;height:390px;background:#3A3A3A url('https://images.unsplash.com/photo-1552674605-db6ffd4facb5?auto=format&fit=crop&w=1000&q=70') center 40%/cover no-repeat;color:#FFFFFF">
+<div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,17,17,.35) 0%,rgba(17,17,17,0) 30%,rgba(17,17,17,.75) 100%)"></div>
+<div style="position:relative;height:100%;box-sizing:border-box;padding:24px 20px 22px;display:flex;flex-direction:column;justify-content:space-between">
+<a href="AppWelcome.dc.html" style="display:flex;align-items:center;gap:10px"><svg width="32" height="32" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="8" fill="#FFFFFF"/><path d="M9.5 27 L17.5 9" fill="none" stroke="#111111" stroke-width="3.5" stroke-linecap="round"/><path d="M18.5 27 L26.5 9" fill="none" stroke="#111111" stroke-width="3.5" stroke-linecap="round"/></svg><span style="color:#FFFFFF;font-weight:700;font-size:14px;letter-spacing:.14em;text-transform:uppercase">Common Pace</span></a>
+<div>
+<div style="font-weight:600;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.82)">Endurance sponsorship marketplace</div>
+<h1 style="margin:10px 0 0;font-family:'Instrument Serif',serif;font-weight:400;font-size:50px;line-height:.98;letter-spacing:-.025em">Get backed for the miles you put in.</h1>
+<p style="margin:12px 0 0;font-size:16px;color:rgba(255,255,255,.88)">Sponsors back the season you're chasing, not your follower count.</p>
+</div>
+</div>
 </div>
 
 <div style="flex:1 1 auto;min-height:0;display:flex;align-items:center;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)">
 <div class="aw-track" aria-hidden="true">
 <sc-for list="{{tickets}}" as="t" hint-placeholder-count="20">
 <div style="position:relative;flex:0 0 auto;width:130px;height:190px;margin-right:12px;background:#FFFFFF;border:1px solid rgba(17,17,17,.22);border-radius:16px;overflow:hidden;box-sizing:border-box">
-<div style="height:96px;background-color:{{t.tone}};position:relative">
+<div style="height:96px;background:{{t.tone}} url('{{t.photo}}') center/cover no-repeat;position:relative">
 <span style="position:absolute;top:8px;left:8px;background:#FFFFFF;border-radius:999px;padding:1px 8px;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase">No. {{t.n}}</span>
 </div>
-<div style="padding:10px 10px 0"><div style="font-family:'Instrument Serif',serif;font-size:18px;line-height:1.05">[Athlete name]</div><div style="margin-top:2px;font-size:11px;color:#3A3A3A">[Sport] &middot; [City]</div><div style="margin-top:8px;font-size:12px;font-family:'Instrument Serif',serif;line-height:1.1">{{t.trait}}</div></div>
+<div style="padding:10px 10px 0"><div style="font-family:'Instrument Serif',serif;font-size:18px;line-height:1.05">{{t.name}}</div><div style="margin-top:2px;font-size:11px;color:#3A3A3A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{t.line}}</div><div style="margin-top:8px;font-size:12px;font-family:'Instrument Serif',serif;line-height:1.1">{{t.trait}}</div></div>
 </div>
 </sc-for>
 </div>
@@ -54,7 +59,9 @@ a{color:inherit;text-decoration:none}
 class Component extends DCLogic {
 renderVals() {
 const tones = ['#9DB1A4', '#C9D6CD'];
-const base = Array.from({ length: 20 }, (_, i) => ({ n: String(i + 1).padStart(2, '0'), tone: tones[i % 2], trait: ['Comeback from injury', 'Parent runner', 'Started after 40', 'Run club captain', 'Runs before sunrise', 'First in my family to race', 'Run commuter', 'Trail volunteer'][i % 8] }));
+const A = (window.CP_DATA && window.CP_DATA.athletes) || [];
+const pick = (i) => { const a = A[i % (A.length || 1)] || {}; return { n: a.bib || String(i + 1).padStart(4, '0'), tone: i % 2 === 0 ? '#9DB1A4' : '#C9D6CD', photo: a.photo || '', name: a.name || '[Athlete name]', line: (a.findSport === 'Trail' ? 'Trail' : 'Running') + ' \u00b7 ' + (a.area || '[City]'), trait: a.apart && a.apart[0] ? a.apart[0].t : '', goal: a.findGoal || '[Goal]', race: a.offer ? a.offer.race : '[Race]' }; };
+const base = Array.from({ length: 10 }, (_, i) => pick(i));
 return { tickets: base.concat(base) };
 }
 }

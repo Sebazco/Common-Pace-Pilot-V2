@@ -57,7 +57,7 @@ a{color:inherit;text-decoration:none}
 <div style="margin-top:2px;font-family:'Instrument Serif',serif;font-size:34px;line-height:1.05">Athlete No. {{mutualNo}} is already interested in your campaign.</div>
 </div>
 <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
-<a href="Messages.dc.html" style="background:#FFFFFF;color:#111111;padding:12px 24px;border-radius:999px;font-size:15px;font-weight:600">Start a conversation</a>
+<a href="Deals.dc.html" style="background:#FFFFFF;color:#111111;padding:12px 24px;border-radius:999px;font-size:15px;font-weight:600">Start a conversation</a>
 <button type="button" onClick="{{dismissMutual}}" style="background:none;border:1.5px solid #FFFFFF;color:#FFFFFF;border-radius:999px;padding:10px 20px;font-size:15px;font-weight:600;min-height:44px">Later</button>
 </div>
 </div>
@@ -214,7 +214,7 @@ a{color:inherit;text-decoration:none}
 <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:14px 0;border-bottom:1px solid rgba(17,17,17,.12)">
 <span style="flex:0 0 auto;font-size:12px;font-weight:600;color:{{p.fitColor}}">{{p.fit}} fit</span>
 <div style="flex:1 1 120px;min-width:0"><div style="font-weight:700">No. {{p.no}}</div><div style="font-size:14px;color:#6E6E6E">{{p.sport}} &middot; {{p.city}}</div></div>
-<a href="Messages.dc.html" style="background:#111111;color:#FFFFFF;border-radius:999px;padding:8px 18px;font-size:14px;font-weight:600">Review</a>
+<a href="Deals.dc.html" style="background:#111111;color:#FFFFFF;border-radius:999px;padding:8px 18px;font-size:14px;font-weight:600">Review</a>
 </div>
 </sc-for>
 </div>
@@ -242,7 +242,7 @@ const raw = [
 { no: '09', sport: 'Trail running', city: '[City]', tone: '#9DB1A4', applied: false, raceVerified: true, c: 66, a: 62, l: 85, b: 60, tags: ['Community'], audience: 'Local trail group, about 1,200 followers (athlete-reported)', nextRace: 'Winter Trail 30K, Feb 7', evidence: '1 linked post and 4 race-verified results', why: ['Mostly community posts, few reviews', 'Small audience overlap', 'Same region as your campaign', 'Racing near the end of your campaign'] },
 { no: '18', sport: 'Cycling', city: '[City]', tone: '#C9D6CD', applied: false, raceVerified: false, c: 55, a: 50, l: 40, b: 80, tags: ['Gear reviews'], audience: 'Cyclists, about 900 followers (athlete-reported)', nextRace: 'No races listed', evidence: '1 linked post. No verified race results yet', why: ['Reviews are cycling gear, not running', 'Little runner audience overlap', 'Outside your area', 'No race on the calendar yet'] }
 ];
-const all = raw.map((r) => ({ ...r, score: Math.round(r.c * 0.35 + r.a * 0.25 + r.l * 0.2 + r.b * 0.2) })).map((r) => ({ ...r, fit: r.score >= 85 ? 'Strong' : r.score >= 70 ? 'Good' : 'Fair', fitColor: r.score >= 85 ? '#3D6B52' : '#6E6E6E' })).sort((x, y) => y.score - x.score);
+const all = raw.map((r) => ({ ...r, score: Math.round(r.c * 0.35 + r.a * 0.25 + r.l * 0.2 + r.b * 0.2) })).map((r) => ({ ...r, fit: r.score >= 85 ? 'Strong' : r.score >= 70 ? 'Good' : 'Fair', fitColor: r.score >= 85 ? '#111111' : '#6E6E6E' })).sort((x, y) => y.score - x.score);
 const filtered = all.filter((r) => s.filter === 'All athletes' || r.applied);
 const cur = filtered[s.idx];
 const stText = (no) => (s.status[no] === 'saved' ? 'Saved' : (s.status[no] === 'invited' ? 'Invited' : (s.status[no] === 'passed' ? 'Passed' : '')));

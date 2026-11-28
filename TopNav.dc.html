@@ -86,8 +86,8 @@ const cpRole = (k) => { if (k === 'athlete' || k === 'business') return k; try {
 const kind = cpRole(this.props.kind);
 const active = this.props.active || '';
 const defs = kind === 'business'
-? [['Matches', 'Find.dc.html?as=business'], ['New campaign', 'Create.dc.html'], ['Messages', 'Messages.dc.html?as=business'], ['Deals', 'Deals.dc.html?as=business']]
-: [['Discover', 'Campaigns.dc.html'], ['Messages', 'Messages.dc.html?as=athlete'], ['Deals', 'Deals.dc.html?as=athlete'], ['Profile', 'Season.dc.html?as=athlete']];
+? [['Matches', 'Find.dc.html?as=business'], ['New campaign', 'Create.dc.html'], ['Deals', 'Deals.dc.html?as=business']]
+: [['Discover', 'Campaigns.dc.html'], ['Deals', 'Deals.dc.html?as=athlete'], ['Profile', 'Season.dc.html?as=athlete']];
 const icons = { 'Discover': 'M11 4a7 7 0 1 0 0 14a7 7 0 0 0 0-14zM21 21l-5-5', 'Messages': 'M4 5h16v11H9l-5 4z', 'Deals': 'M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5', 'Portfolio': 'M4 8h16v11H4zM9 8V5h6v3', 'Profile': 'M12 4a4 4 0 1 0 0 8a4 4 0 0 0 0-8zM5 21c0-4 3-6 7-6s7 2 7 6', 'Matches': 'M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.500-7 10-7 10z', 'New campaign': 'M12 5v14M5 12h14' };
 const items = defs.map((d) => { const on = d[0] === active; return { label: d[0], href: d[1], icon: icons[d[0]], tabBg: on ? '#111111' : 'transparent', tabFg: on ? '#FFFFFF' : '#6E6E6E', current: on ? 'page' : 'false', lc: on ? '#111111' : '#6E6E6E', bg: on ? '#111111' : 'transparent', fg: on ? '#FFFFFF' : '#111111' }; });
 const menuDefs = kind === 'business'

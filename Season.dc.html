@@ -6,7 +6,9 @@
 <title>Season profile</title>
 <script src="./data.js"></script>
 <script src="./support.js"></script>
-<style id="pilot-css">.pilot-back{position:fixed;z-index:9999;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 14px;border-radius:999px;background:#111111;color:#FFFFFF;font:600 13px/1 "Hanken Grotesk",system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.18)}.pilot-back:focus-visible{outline:2px solid #3D6B52;outline-offset:3px}.pilot-back{left:max(16px,env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px))}</style>
+<style id="pilot-css">.pilot-back{position:fixed;z-index:9999;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 14px;border-radius:999px;background:#111111;color:#FFFFFF;font:600 13px/1 "Hanken Grotesk",system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.18)}.pilot-back:focus-visible{outline:2px solid #3D6B52;outline-offset:3px}.pilot-back{left:max(16px,env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+.fold{border-top:1px solid rgba(17,17,17,.1)}.fold:last-of-type{border-bottom:1px solid rgba(17,17,17,.1)}.fold-h{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;background:none;border:0;padding:16px 0;text-align:left;min-height:60px;color:#111111;font-family:inherit;cursor:pointer}.fold-h:focus-visible{outline:2px solid #3D6B52;outline-offset:2px}.fold-t{display:block;font-weight:600;font-size:17px}.fold-p{display:block;font-size:14px;color:#6E6E6E;margin-top:2px}.fold-c{flex:0 0 auto;font-size:24px;line-height:1;font-weight:300;color:#111111}.fold-b{padding:2px 0 22px}@keyframes cp-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}.draw{stroke-dasharray:1;stroke-dashoffset:0;animation:cp-draw 1s ease-out both}@keyframes cp-rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}.rise{animation:cp-rise .5s .5s ease-out both}@media (prefers-reduced-motion:reduce){.draw,.rise{animation:none}}
+</style>
 </head>
 <body>
 <x-dc>
@@ -95,25 +97,17 @@ input,textarea{font-family:inherit}
 <div class="cp web" style="min-height:100vh">
 <dc-import name="TopNav" kind="auto" active="Profile" hint-size="100%,74px"></dc-import>
 <div class="wrap" style="padding-top:40px;padding-bottom:0">
+<sc-if value="{{who.hasPhoto}}" hint-placeholder-val="{{false}}"><div role="img" aria-label="{{who.photoAlt}}" style="margin:0 0 26px;height:min(52vh,460px);border-radius:24px;background:#9DB1A4 url('{{who.photo}}') center/cover no-repeat"></div></sc-if>
 <div class="row" style="justify-content:space-between">
 <span class="bibmini"><span>NO.</span><span>{{who.bib}}</span></span>
 <sc-if value="{{hasViews}}" hint-placeholder-val="{{true}}"><div class="seg" role="group" aria-label="View as"><sc-for list="{{views}}" as="v" hint-placeholder-count="2"><button type="button" aria-pressed="{{v.on}}" onClick="{{v.pick}}">{{v.label}}</button></sc-for></div></sc-if>
 </div>
-<sc-if value="{{who.hasPhoto}}" hint-placeholder-val="{{false}}"><div role="img" aria-label="{{who.photoAlt}}" style="margin-top:18px;height:280px;border-radius:20px;background:#9DB1A4 url('{{who.photo}}') center/cover no-repeat"></div></sc-if>
 <h1 class="h1" style="margin-top:22px">{{who.name}}</h1>
 <p class="lead" style="margin-top:6px">{{who.lead}}</p>
-<sc-if value="{{hasApart}}" hint-placeholder-val="{{true}}"><div style="margin-top:28px">
-<div class="stat"><div class="k">WHAT SETS ME APART</div></div>
-<div style="margin-top:10px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px 32px">
-<sc-for list="{{apart}}" as="a" hint-placeholder-count="3"><div style="border-top:1px solid #111111;padding-top:12px"><div style="font-family:'Instrument Serif',serif;font-size:26px;line-height:1.1">{{a.t}}</div><div style="margin-top:6px;color:#3A3A3A;font-size:15px">{{a.d}}</div></div></sc-for>
-</div>
-<sc-if value="{{hasTone}}" hint-placeholder-val="{{true}}"><div class="muted" style="margin-top:14px">Sounds {{toneText}}</div></sc-if>
-</div>
-</sc-if>
 <div style="position:relative;margin-top:56px">
 <svg viewBox="0 0 1000 210" role="img" aria-label="Season line: two races done, two goals ahead" style="width:100%;height:auto;display:block;overflow:visible">
 <path d="{{pastArea}}" fill="#F4F4F2"/>
-<path d="{{pastPath}}" fill="none" stroke="#111111" stroke-width="2" stroke-linejoin="round"/>
+<path class="draw" pathLength="1" d="{{pastPath}}" fill="none" stroke="#111111" stroke-width="2" stroke-linejoin="round"/>
 <path d="{{futurePath}}" fill="none" stroke="#B5B5B5" stroke-width="1.5" stroke-dasharray="4 5"/>
 <line x1="{{todayX}}" x2="{{todayX}}" y1="10" y2="200" stroke="#C8C8C8" stroke-width="1"/>
 <sc-for list="{{marks}}" as="m" hint-placeholder-count="4"><circle cx="{{m.x}}" cy="{{m.y}}" r="{{m.r}}" fill="{{m.fill}}" stroke="#FFFFFF" stroke-width="2"/></sc-for>
@@ -150,7 +144,7 @@ input,textarea{font-family:inherit}
 <sc-if value="{{isBiz}}" hint-placeholder-val="{{false}}"><a class="btn" href="{{backHref}}">Make an offer</a><a class="lnk" href="{{msgHref}}">Message</a></sc-if>
 <sc-if value="{{isMe}}" hint-placeholder-val="{{true}}"><a class="btn" href="{{editHref}}">Edit goal</a><a class="lnk" href="{{editHref}}">Add a goal</a></sc-if>
 </div>
-<div class="muted" style="margin-top:12px"><sc-if value="{{meOffers}}" hint-placeholder-val="{{true}}"><a href="Messages.dc.html?as=athlete" style="text-decoration:underline;text-underline-offset:3px;color:#111111;font-weight:600">{{sel.backers}}</a> See their offers.</sc-if><sc-if value="{{otherOffers}}" hint-placeholder-val="{{false}}">{{sel.backers}}</sc-if></div>
+<div class="muted" style="margin-top:12px"><sc-if value="{{meOffers}}" hint-placeholder-val="{{true}}"><a href="Deals.dc.html?as=athlete" style="text-decoration:underline;text-underline-offset:3px;color:#111111;font-weight:600">{{sel.backers}}</a> See their offers.</sc-if><sc-if value="{{otherOffers}}" hint-placeholder-val="{{false}}">{{sel.backers}}</sc-if></div>
 </sc-if>
 <sc-if value="{{selDone}}" hint-placeholder-val="{{false}}">
 <div class="row" style="gap:8px"><span class="dot"></span><span class="gtext" style="font-size:13px;font-weight:600">Verified from race results</span></div>
@@ -160,12 +154,28 @@ input,textarea{font-family:inherit}
 </sc-if>
 </div>
 <div>
-<sc-if value="{{hasMoments}}" hint-placeholder-val="{{true}}"><div class="stat"><div class="k">MY STORY SO FAR</div></div>
-<ol style="margin:12px 0 28px;padding:0;list-style:none;position:relative">
+<sc-if value="{{hasApart}}" hint-placeholder-val="{{true}}"><div class="fold">
+<button type="button" class="fold-h" aria-expanded="{{apartOpen}}" onClick="{{apartToggle}}"><span><span class="fold-t">What sets me apart</span><span class="fold-p">{{apartPreview}}</span></span><span class="fold-c" aria-hidden="true">{{apartChev}}</span></button>
+<sc-if value="{{apartOpen}}" hint-placeholder-val="{{false}}"><div class="fold-b">
+<div style="margin-top:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px 32px">
+<sc-for list="{{apart}}" as="a" hint-placeholder-count="3"><div style="border-top:1px solid #111111;padding-top:12px"><div style="font-family:'Instrument Serif',serif;font-size:26px;line-height:1.1">{{a.t}}</div><div style="margin-top:6px;color:#3A3A3A;font-size:15px">{{a.d}}</div></div></sc-for>
+</div>
+<sc-if value="{{hasTone}}" hint-placeholder-val="{{true}}"><div class="muted" style="margin-top:14px">Sounds {{toneText}}</div></sc-if>
+</div></sc-if>
+</div>
+</sc-if>
+<sc-if value="{{hasMoments}}" hint-placeholder-val="{{true}}"><div class="fold">
+<button type="button" class="fold-h" aria-expanded="{{storyOpen}}" onClick="{{storyToggle}}"><span><span class="fold-t">My story so far</span><span class="fold-p">{{storyPreview}}</span></span><span class="fold-c" aria-hidden="true">{{storyChev}}</span></button>
+<sc-if value="{{storyOpen}}" hint-placeholder-val="{{false}}"><div class="fold-b">
+<ol style="margin:0;padding:0;list-style:none;position:relative">
 <sc-for list="{{moments}}" as="m" hint-placeholder-count="3"><li style="display:grid;grid-template-columns:56px 1fr;gap:12px;padding:8px 0;align-items:baseline"><span class="clock" style="font-size:15px;color:{{m.c}}">{{m.y}}</span><span style="color:#3A3A3A">{{m.l}}</span></li></sc-for>
 </ol>
+</div></sc-if>
+</div>
 </sc-if>
-<div class="stat"><div class="k">VERIFIED RESULTS</div></div>
+<div class="fold">
+<button type="button" class="fold-h" aria-expanded="{{resultsOpen}}" onClick="{{resultsToggle}}"><span><span class="fold-t">Verified results</span><span class="fold-p">{{resultsPreview}}</span></span><span class="fold-c" aria-hidden="true">{{resultsChev}}</span></button>
+<sc-if value="{{resultsOpen}}" hint-placeholder-val="{{false}}"><div class="fold-b">
 <sc-if value="{{noDone}}" hint-placeholder-val="{{false}}"><p class="muted" style="margin:10px 0 0">No race results yet. Add them in your profile.</p></sc-if>
 <sc-for list="{{doneRows}}" as="d" hint-placeholder-count="2">
 <button type="button" onClick="{{d.pick}}" style="width:100%;display:flex;justify-content:space-between;align-items:baseline;gap:12px;background:none;border:0;border-bottom:1px solid rgba(17,17,17,.1);padding:14px 0;text-align:left;color:#111111;min-height:52px">
@@ -173,6 +183,9 @@ input,textarea{font-family:inherit}
 <span class="clock" style="font-size:22px">{{d.result}}</span>
 </button>
 </sc-for>
+
+</div></sc-if>
+</div>
 <div class="row" style="margin-top:14px;gap:6px 22px"><a class="lnk" href="{{aboutHref}}">Story, videos and audience</a><a class="lnk" href="{{portHref}}">Past partnerships</a><sc-if value="{{isMe}}" hint-placeholder-val="{{true}}"><a class="lnk" href="{{editHref}}">Edit profile</a></sc-if></div>
 </div>
 </div></div></div>
@@ -206,7 +219,8 @@ const dText = (d) => MON[+d.slice(5, 7) - 1] + ' ' + (+d.slice(8, 10));
 const distOf = (n) => { n = (n || '').toLowerCase(); return /50k|ultra|100|50 ?mi/.test(n) ? 31 : /half|13\.1|21k/.test(n) ? 13.1 : /marathon|26\.2|42k/.test(n) ? 26.2 : /10k|10 ?k|6\.2/.test(n) ? 6.2 : /5k|5 ?k|3\.1/.test(n) ? 3.1 : /tri|ironman|70\.3/.test(n) ? 26.2 : 13.1; };
 const SAMPLE_RESULTS = [['City Half Marathon', '2026-10-04', '1:52:10'], ['Fall 10K', '2026-09-14', '51:42'], ['Spring Marathon', '2026-04-20', '4:03:55'], ['Turkey Trot 5K', '2025-11-28', '24:05'], ['Olympic Triathlon', '2026-07-12', '2:41:30']];
 const STATION = { 'Gear reviews': 'Honest gear notes from training', Nutrition: 'What I eat and drink on long days', Coaching: 'What my training plan looks like each week', 'Travel races': 'Race-travel diary', Recovery: 'Recovery routine check-ins', 'Local clubs': 'Run club meetups and group runs' };
-let who = { photo: '', photoAlt: '', hasPhoto: false, bib: '0147', name: '[Athlete name]', lead: 'Marathoner in [City]. Season 2026–27.' };
+const mayaP = window.CP_DATA && window.CP_DATA.athlete('maya');
+let who = { photo: mayaP ? mayaP.photo : '', photoAlt: mayaP ? mayaP.photoAlt : '', hasPhoto: !!mayaP, bib: '0147', name: '[Athlete name]', lead: 'Marathoner in [City]. Season 2026–27.' };
 let mineApart = null, mineTone = null, mineMoments = null, defSel = 'r3';
 const sampleA = (() => { const id = qp('athlete'); return id && window.CP_DATA ? window.CP_DATA.athlete(id) : null; })();
 const offered = sampleA && window.CP_DATA ? window.CP_DATA.deals().some((d) => d.athleteId === sampleA.id) : false;
@@ -266,6 +280,14 @@ hasTone: mineTone === null || mineTone.length > 0,
 who, selHasWhy: !!sel.why, meOffers: view !== 'business' && sel.backers !== 'No offers yet.', otherOffers: !(view !== 'business' && sel.backers !== 'No offers yet.'), noDone: !races.some((r) => r.status === 'done'),
 moments: (mineMoments || [['2019', "Couldn't run a mile"], ['2024', 'Broke my foot three weeks before my first marathon'], ['2026', 'Chasing sub-4 at the race my dad ran']]).map((m, i, a) => ({ y: m[0], l: m[1], c: i === a.length - 1 ? '#3D6B52' : '#111111' })),
 hasViews: !sampleA,
+apartPreview: (mineApart || [{ t: 'Comeback from injury' }, { t: 'Parent runner' }, { t: 'Races in a cape' }]).map((a) => a.t).join(', '),
+storyPreview: (() => { const ms = mineMoments || [['2019'], ['2026']]; return ms.length ? ms[0][0] + ' to ' + ms[ms.length - 1][0] : ''; })(),
+resultsPreview: (() => { const n = races.filter((r) => r.status === 'done').length; return n ? n + (n === 1 ? ' race' : ' races') + ', checked against official results' : 'None yet'; })(),
+apartOpen: !!(s.open || {}).apart, storyOpen: !!(s.open || {}).story, resultsOpen: !!(s.open || {}).results,
+apartChev: (s.open || {}).apart ? '\u2212' : '+', storyChev: (s.open || {}).story ? '\u2212' : '+', resultsChev: (s.open || {}).results ? '\u2212' : '+',
+apartToggle: () => this.setState({ open: Object.assign({}, s.open || {}, { apart: !(s.open || {}).apart }) }),
+storyToggle: () => this.setState({ open: Object.assign({}, s.open || {}, { story: !(s.open || {}).story }) }),
+resultsToggle: () => this.setState({ open: Object.assign({}, s.open || {}, { results: !(s.open || {}).results }) }),
 views: [['me', 'Your view'], ['business', 'Business view']].map((v) => ({ label: v[1], on: view === v[0] ? 'true' : 'false', pick: () => this.setState({ view: v[0] }) })),
 isBiz: view === 'business', isMe: view !== 'business',
 monthRow: months.map((m, i) => ({ m, l: pc(X(mdates[i]), W) })),
@@ -277,7 +299,7 @@ selGoal: sel.status === 'goal', selDone: sel.status === 'done',
 sel: Object.assign({}, sel, { weeks: weeksOut(sel.date) }),
 doneRows: races.filter((r) => r.status === 'done').map((r) => ({ name: r.name, dateText: r.dateText, result: r.result, pick: () => this.setState({ sel: r.id }) })),
 backHref: 'Back.dc.html?' + (sampleA ? 'athlete=' + sampleA.id : 'goal=' + sel.id) + '&as=business',
-msgHref: 'Messages.dc.html?as=business',
+msgHref: 'Deals.dc.html?as=business',
 editHref: 'Profile.dc.html',
 aboutHref: 'Athlete.dc.html' + (sampleA ? '?athlete=' + sampleA.id + '&as=business' : ''),
 portHref: 'Portfolio.dc.html'
