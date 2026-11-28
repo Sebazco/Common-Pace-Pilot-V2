@@ -3,12 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Sign Up and Log In</title>
+<title>Sign up or log in · Common Pace</title>
 <script src="./data.js"></script>
 <script src="./support.js"></script>
 <style id="pilot-css">.pilot-back{position:fixed;z-index:9999;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 14px;border-radius:999px;background:#111111;color:#FFFFFF;font:600 13px/1 "Hanken Grotesk",system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.18)}.pilot-back:focus-visible{outline:2px solid #3D6B52;outline-offset:3px}.pilot-back{left:max(16px,env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px))}</style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="./cp.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='8' fill='%23111111'/%3E%3Cpath d='M9.5 27 L17.5 9 M18.5 27 L26.5 9' fill='none' stroke='%23FFFFFF' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#FFFFFF">
 </head>
 <body>
 <x-dc>
@@ -20,13 +22,13 @@ body{margin:0}
 button{font-family:inherit;cursor:pointer}
 input{font-family:inherit}
 a{color:inherit;text-decoration:none}
-@media (max-width:980px){.au-brand{flex:1 1 100%!important;min-height:0!important;padding:14px 24px!important;background:#FFFFFF!important;color:#111111!important;border-bottom:1px solid rgba(17,17,17,.14)}.au-brand>svg,.au-brand .au-pitch{display:none}.au-logo rect{fill:#111111}.au-logo path{stroke:#FFFFFF}.au-form{padding:24px 24px 48px!important;align-items:flex-start!important}.au-form h1{font-size:40px!important}}
+@media (max-width:980px){.au-brand{box-shadow:none!important;flex:1 1 100%!important;min-height:0!important;padding:14px 24px!important;background:#FFFFFF!important;color:#111111!important;border-bottom:1px solid rgba(17,17,17,.14)}.au-brand>svg,.au-brand .au-pitch{display:none}.au-logo rect{fill:#111111}.au-logo path{stroke:#FFFFFF}.au-form{padding:24px 24px 48px!important;align-items:flex-start!important}.au-form h1{font-size:40px!important}}
 </style>
 </helmet>
 <div style="display:flex;flex-wrap:wrap;min-height:100vh;align-content:stretch;background:#FFFFFF;color:#111111;font-family:'Hanken Grotesk',system-ui,sans-serif;font-size:17px;line-height:1.5">
 
 <!-- BRAND PANEL -->
-<div class="au-brand" style="flex:1 1 480px;min-width:0;background:#111111;color:#FFFFFF;position:relative;overflow:hidden;padding:56px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;min-height:520px">
+<div class="au-brand grain" role="img" aria-label="Runners on an asphalt road in daylight" style="flex:1 1 480px;min-width:0;background:#111111 url('https://images.unsplash.com/photo-1590333748338-d629e4564ad9?auto=format&fit=crop&w=1400&q=70') center/cover no-repeat;box-shadow:inset 0 0 0 2000px rgba(17,17,17,.55);color:#FFFFFF;position:relative;overflow:hidden;padding:56px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;min-height:520px">
 <svg viewBox="0 0 600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="position:absolute;left:0;top:0;width:100%;height:100%">
 <g stroke="#9DB1A4" stroke-linecap="round" fill="none">
 <path d="M60 900 L260 0" stroke-width="14" stroke-opacity=".16"/>
