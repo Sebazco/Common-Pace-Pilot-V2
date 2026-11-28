@@ -125,7 +125,7 @@ input,textarea{font-family:inherit}
 <div class="row" style="margin-top:18px;justify-content:space-between"><span style="font-weight:600">{{countText}}</span><a class="lnk" href="AppMatches.dc.html" style="font-size:14px">One at a time</a></div>
 <div class="muted" style="margin-top:2px">Fit is an AI estimate from profile, content and race timing. Sample data.</div>
 </div>
-<sc-if value="{{empty}}" hint-placeholder-val="{{false}}"><div style="padding-left:16px;padding-right:16px;margin-top:24px"><div style="font-weight:600">No open goals match yet.</div><div class="muted">Remove a filter or pick another race.</div></div></sc-if>
+<sc-if value="{{empty}}" hint-placeholder-val="{{false}}"><div style="padding-left:16px;padding-right:16px;margin-top:24px"><div class="emptybox" style="margin:0"><div style="font-weight:600;color:#111111">No open goals match yet.</div><div>Remove a filter or pick another race.</div></div></div></sc-if>
 <sc-for list="{{groups}}" as="g" hint-placeholder-count="3">
 <div style="margin-top:34px">
 <div style="padding-left:16px;padding-right:16px;display:flex;align-items:baseline;gap:10px"><span style="font-weight:600;font-size:18px">{{g.name}}</span></div>
