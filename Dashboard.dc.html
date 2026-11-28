@@ -88,10 +88,10 @@ a{color:inherit;text-decoration:none}
 
 <!-- THE CARD -->
 <div style="position:relative;background:#FFFFFF;border:1px solid rgba(17,17,17,.22);border-radius:32px;overflow:hidden;box-shadow:0 18px 40px rgba(17,17,17,.12)">
-<div style="position:relative;height:320px;background-color:{{cur.tone}};">
-<span style="position:absolute;top:20px;left:20px;background:#FFFFFF;border-radius:999px;padding:3px 14px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase">No. {{cur.no}}</span>
+<div style="position:relative;height:320px;background:{{cur.tone}} url('{{cur.photo}}') center/cover no-repeat;">
+<span class="bibmini" style="position:absolute;top:20px;left:20px;background:#FFFFFF;display:inline-flex;align-items:baseline"><span>NO.</span><span>{{cur.no}}</span></span>
 <sc-if value="{{cur.hasStatus}}" hint-placeholder-val="{{false}}"><span style="position:absolute;top:20px;right:20px;background:#111111;color:#FFFFFF;border-radius:999px;padding:3px 14px;font-size:13px;font-weight:600">{{cur.statusText}}</span></sc-if>
-<span style="position:absolute;left:20px;bottom:18px;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#111111">Athlete photo</span>
+<span style="position:absolute;left:20px;bottom:18px;background:rgba(255,255,255,.85);border-radius:999px;padding:3px 12px;font-size:12px;font-weight:600;color:#111111">Stock photo</span>
 
 <!-- SCORE RING -->
 <div style="position:absolute;right:22px;bottom:-44px;width:124px;height:124px;border-radius:50%;background:#FFFFFF;box-shadow:0 8px 24px rgba(17,17,17,.18);display:flex;align-items:center;justify-content:center">
@@ -129,7 +129,7 @@ a{color:inherit;text-decoration:none}
 <sc-for list="{{rows}}" as="r" hint-placeholder-count="4">
 <div>
 <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;font-size:15px"><span style="font-weight:700">{{r.k}} <span style="font-weight:600;color:#6E6E6E">&middot; {{r.level}}</span></span><span style="color:#3A3A3A;text-align:right">{{r.why}}</span></div>
-<div style="margin-top:6px;height:8px;border-radius:999px;background:#F4F4F2;overflow:hidden"><div style="height:8px;border-radius:999px;background:#111111;width:{{r.pct}}"></div></div>
+<div style="margin-top:6px;height:5px;border-radius:999px;background:#ECECEA;overflow:hidden"><div class="barfill" style="height:5px;border-radius:999px;background:#111111;width:{{r.pct}}"></div></div>
 </div>
 </sc-for>
 </div>
@@ -260,7 +260,7 @@ const invitePerson = (p) => () => this.setState({ status: { ...s.status, [p.no]:
 const removePerson = (p) => () => { const next = { ...s.status }; delete next[p.no]; this.setState({ status: next }); };
 
 const curView = cur ? {
-no: cur.no, sport: cur.sport, city: cur.city, tone: cur.tone, score: cur.score, fit: cur.fit,
+no: cur.no, sport: cur.sport, city: cur.city, tone: cur.tone, photo: (() => { const L = (window.CP_DATA && window.CP_DATA.athletes) || []; const i = all.indexOf(cur); return L.length && i >= 0 ? L[i % L.length].photo || '' : ''; })(), score: cur.score, fit: cur.fit,
 dash: (cur.score / 100 * len).toFixed(1) + ' ' + len.toFixed(1),
 tags: cur.tags.map((t) => ({ label: t })),
 raceVerified: cur.raceVerified, applied: cur.applied,
