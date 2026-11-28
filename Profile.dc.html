@@ -563,7 +563,7 @@ const steps = names.map((label, i) => {
 const n = i + 1;
 const active = s.step === n;
 const past = s.step > n;
-return { n, label, weight: active ? 700 : 500, dotBg: active ? '#111111' : (past ? '#9DB1A4' : '#FFFFFF'), dotFg: active ? '#FFFFFF' : (past ? '#111111' : '#6E6E6E'), dotBorder: active ? '#111111' : '#9DB1A4', go: () => this.stepTo({ step: n }) };
+return { n, label, weight: active ? 700 : 500, dotBg: active ? '#111111' : (past ? '#3D6B52' : '#FFFFFF'), dotFg: active ? '#FFFFFF' : (past ? '#FFFFFF' : '#6E6E6E'), dotBorder: active ? '#111111' : (past ? '#3D6B52' : 'rgba(17,17,17,.22)'), go: () => this.stepTo({ step: n }) };
 });
 
 const TRAITS = ['Comeback from injury', 'Parent runner', 'Started after 40', 'Run club captain', 'Back-of-the-pack', 'Runs before sunrise', 'Adaptive athlete', 'Run commuter', 'Plant-powered', 'Sober and running', 'Trail volunteer', 'First in my family to race'];
