@@ -9,6 +9,8 @@
 <style id="pilot-css">.pilot-back{position:fixed;z-index:9999;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 14px;border-radius:999px;background:#111111;color:#FFFFFF;font:600 13px/1 "Hanken Grotesk",system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.18)}.pilot-back:focus-visible{outline:2px solid #3D6B52;outline-offset:3px}.pilot-back{left:max(16px,env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px))}
 .fold{border-top:1px solid rgba(17,17,17,.1)}.fold:last-of-type{border-bottom:1px solid rgba(17,17,17,.1)}.fold-h{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;background:none;border:0;padding:16px 0;text-align:left;min-height:60px;color:#111111;font-family:inherit;cursor:pointer}.fold-h:focus-visible{outline:2px solid #3D6B52;outline-offset:2px}.fold-t{display:block;font-weight:600;font-size:17px}.fold-p{display:block;font-size:14px;color:#6E6E6E;margin-top:2px}.fold-c{flex:0 0 auto;font-size:24px;line-height:1;font-weight:300;color:#111111}.fold-b{padding:2px 0 22px}@keyframes cp-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}.draw{stroke-dasharray:1;stroke-dashoffset:0;animation:cp-draw 1s ease-out both}@keyframes cp-rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}.rise{animation:cp-rise .5s .5s ease-out both}@media (prefers-reduced-motion:reduce){.draw,.rise{animation:none}}
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="./cp.css">
 </head>
 <body>
 <x-dc>
@@ -97,7 +99,7 @@ input,textarea{font-family:inherit}
 <div class="cp web" style="min-height:100vh">
 <dc-import name="TopNav" kind="auto" active="Profile" hint-size="100%,74px"></dc-import>
 <div class="wrap" style="padding-top:40px;padding-bottom:0">
-<sc-if value="{{who.hasPhoto}}" hint-placeholder-val="{{false}}"><div role="img" aria-label="{{who.photoAlt}}" style="margin:0 0 26px;height:min(52vh,460px);border-radius:24px;background:#9DB1A4 url('{{who.photo}}') center/cover no-repeat"></div></sc-if>
+<sc-if value="{{who.hasPhoto}}" hint-placeholder-val="{{false}}"><div role="img" aria-label="{{who.photoAlt}}" style="view-transition-name:{{who.vt}};margin:0 0 26px;height:min(52vh,460px);border-radius:24px;background:#9DB1A4 url('{{who.photo}}') center/cover no-repeat"></div></sc-if>
 <div class="row" style="justify-content:space-between">
 <span class="bibmini"><span>NO.</span><span>{{who.bib}}</span></span>
 <sc-if value="{{hasViews}}" hint-placeholder-val="{{true}}"><div class="seg" role="group" aria-label="View as"><sc-for list="{{views}}" as="v" hint-placeholder-count="2"><button type="button" aria-pressed="{{v.on}}" onClick="{{v.pick}}">{{v.label}}</button></sc-for></div></sc-if>
@@ -216,11 +218,12 @@ const SPORTW = { Running: 'Runner', Triathlon: 'Triathlete', Cycling: 'Cyclist',
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const isoOk = (d) => /^\d{4}-\d{2}-\d{2}$/.test(d || '');
 const dText = (d) => MON[+d.slice(5, 7) - 1] + ' ' + (+d.slice(8, 10));
+const shortOf = (n) => { const x = (n || '').toLowerCase(); return /half/.test(x) ? 'Half' : /50k/.test(x) ? '50K' : /30k/.test(x) ? '30K' : /10k/.test(x) ? '10K' : /5k/.test(x) ? '5K' : /marathon/.test(x) ? 'Marathon' : /tri/.test(x) ? 'Tri' : (n || '').split(' ').slice(-1)[0]; };
 const distOf = (n) => { n = (n || '').toLowerCase(); return /50k|ultra|100|50 ?mi/.test(n) ? 31 : /half|13\.1|21k/.test(n) ? 13.1 : /marathon|26\.2|42k/.test(n) ? 26.2 : /10k|10 ?k|6\.2/.test(n) ? 6.2 : /5k|5 ?k|3\.1/.test(n) ? 3.1 : /tri|ironman|70\.3/.test(n) ? 26.2 : 13.1; };
 const SAMPLE_RESULTS = [['City Half Marathon', '2026-10-04', '1:52:10'], ['Fall 10K', '2026-09-14', '51:42'], ['Spring Marathon', '2026-04-20', '4:03:55'], ['Turkey Trot 5K', '2025-11-28', '24:05'], ['Olympic Triathlon', '2026-07-12', '2:41:30']];
 const STATION = { 'Gear reviews': 'Honest gear notes from training', Nutrition: 'What I eat and drink on long days', Coaching: 'What my training plan looks like each week', 'Travel races': 'Race-travel diary', Recovery: 'Recovery routine check-ins', 'Local clubs': 'Run club meetups and group runs' };
 const mayaP = window.CP_DATA && window.CP_DATA.athlete('maya');
-let who = { photo: mayaP ? mayaP.photo : '', photoAlt: mayaP ? mayaP.photoAlt : '', hasPhoto: !!mayaP, bib: '0147', name: '[Athlete name]', lead: 'Marathoner in [City]. Season 2026–27.' };
+let who = { vt: 'none', photo: mayaP ? mayaP.photo : '', photoAlt: mayaP ? mayaP.photoAlt : '', hasPhoto: !!mayaP, bib: '0147', name: '[Athlete name]', lead: 'Marathoner in [City]. Season 2026–27.' };
 let mineApart = null, mineTone = null, mineMoments = null, defSel = 'r3';
 const sampleA = (() => { const id = qp('athlete'); return id && window.CP_DATA ? window.CP_DATA.athlete(id) : null; })();
 const offered = sampleA && window.CP_DATA ? window.CP_DATA.deals().some((d) => d.athleteId === sampleA.id) : false;
@@ -228,17 +231,17 @@ const src = sampleA ? { p: sampleA, u: {} } : cpMine;
 if (src) {
   const p = src.p, u = src.u;
   const nm = (p.name || u.name || '').trim();
-  who = { photo: p.photo || '', photoAlt: p.photoAlt || '', hasPhoto: !!p.photo, bib: p.bib || '0147', name: nm || 'Your name', lead: (SPORTW[p.sport] || 'Athlete') + ' in ' + ((p.city || '').trim() || 'your city') + '. Season 2026–27.' };
+  who = { vt: sampleA ? 'ath-' + sampleA.id : 'none', photo: p.photo || '', photoAlt: p.photoAlt || '', hasPhoto: !!p.photo, bib: p.bib || '0147', name: nm || 'Your name', lead: (SPORTW[p.sport] || 'Athlete') + ' in ' + ((p.city || '').trim() || 'your city') + '. Season 2026–27.' };
   const stations = (p.interests || []).map((i) => STATION[i]).filter(Boolean).concat(['Race-day post with my official result']);
   const results = (p.results || []).slice();
   (p.times || []).forEach((i) => { const r = SAMPLE_RESULTS[i]; if (r) results.push({ name: r[0], date: r[1], result: r[2] }); });
   (p.manual || []).forEach((m) => { if (m && m.race) results.push({ name: m.race, date: isoOk(m.date) ? m.date : '2026-10-01', result: (m.time || '') + ' (being checked)' }); });
-  const done = results.map((r, i) => ({ id: 'm' + i, name: r.name, short: r.name.split(' ').slice(-1)[0], date: r.date, dateText: dText(r.date), dist: distOf(r.name), status: 'done', result: r.result }));
+  const done = results.map((r, i) => ({ id: 'm' + i, name: r.name, short: shortOf(r.name), date: r.date, dateText: dText(r.date), dist: distOf(r.name), status: 'done', result: r.result }));
   const goals = (p.races || []).filter((r) => r && (r.name || '').trim()).map((r, i) => {
     const date = isoOk(r.date) ? r.date : '2027-03-01';
     const past = date < TODAY;
     const g = (r.goal || '').trim();
-    return { id: 'g' + i, name: r.name.trim(), short: r.name.trim().split(' ').slice(-1)[0], date, dateText: dText(date), dist: distOf(r.name),
+    return { id: 'g' + i, name: r.name.trim(), short: shortOf(r.name), date, dateText: dText(date), dist: distOf(r.name),
       status: past ? 'done' : 'goal', result: past ? 'Result being checked' : '', goal: g || 'To finish', title: g ? g + ' at ' + r.name.trim() : 'Racing ' + r.name.trim(),
       block: 'Race day ' + dText(date), why: (r.why || '').trim(), evidence: done.length ? 'Based on ' + done.length + (done.length === 1 ? ' race result' : ' race results') + ' you added.' : 'Add a race result so businesses can see your recent form.',
       share: stations.length > 1 ? stations[0] : 'Race updates', backers: sampleA ? (offered ? 'You made an offer. See it in Deals.' : 'Open to offers this season.') : 'No offers yet.', stations };

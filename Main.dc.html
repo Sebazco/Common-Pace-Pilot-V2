@@ -7,6 +7,8 @@
 <script src="./data.js"></script>
 <script src="./support.js"></script>
 <style id="pilot-css">.pilot-back{position:fixed;z-index:9999;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 14px;border-radius:999px;background:#111111;color:#FFFFFF;font:600 13px/1 "Hanken Grotesk",system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.18)}.pilot-back:focus-visible{outline:2px solid #3D6B52;outline-offset:3px}.pilot-back{left:max(16px,env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px))}</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="./cp.css">
 </head>
 <body>
 <x-dc>
@@ -26,8 +28,9 @@ a:hover{opacity:.8}
 </helmet>
 <div style="background:#FFFFFF;color:#111111;font-family:'Hanken Grotesk',system-ui,sans-serif;font-size:18px;line-height:1.55">
 
+<div class="cp-course" aria-hidden="true"></div>
 <!-- NAV -->
-<div style="border-bottom:1px solid rgba(17,17,17,.14)">
+<div class="tn-root" style="position:sticky;top:0;z-index:50;background:rgba(255,255,255,.82);border-bottom:1px solid rgba(17,17,17,.1)">
 <div style="max-width:1200px;margin:0 auto;padding:20px 24px;box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px">
 <a href="#top" style="display:flex;align-items:center;gap:12px">
 <svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="8" fill="#111111"/><path d="M9.5 27 L17.5 9" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/><path d="M18.5 27 L26.5 9" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/></svg>
@@ -44,7 +47,7 @@ a:hover{opacity:.8}
 </div>
 
 <!-- HERO -->
-<div id="top" role="img" aria-label="Three runners in silhouette on a road at sunset" style="position:relative;min-height:min(86vh,800px);display:flex;align-items:flex-end;background:#3A3A3A url('https://images.unsplash.com/photo-1552674605-db6ffd4facb5?auto=format&fit=crop&w=2000&q=70') center 40%/cover no-repeat;color:#FFFFFF">
+<div id="top" class="grain" role="img" aria-label="Three runners in silhouette on a road at sunset" style="position:relative;min-height:min(86vh,800px);display:flex;align-items:flex-end;background:#3A3A3A url('https://images.unsplash.com/photo-1552674605-db6ffd4facb5?auto=format&fit=crop&w=2000&q=70') center 40%/cover no-repeat;color:#FFFFFF">
 <div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,17,17,0) 25%,rgba(17,17,17,.72) 100%)"></div>
 <div style="position:relative;width:100%;max-width:1200px;margin:0 auto;padding:120px 24px 72px;box-sizing:border-box">
 <div style="font-weight:600;font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.82)">Endurance sponsorship marketplace</div>
@@ -56,6 +59,12 @@ a:hover{opacity:.8}
 </div>
 <div style="margin-top:18px;font-size:15px;color:rgba(255,255,255,.75)">Free to build your profile and get discovered.</div>
 </div>
+</div>
+
+<!-- RESULTS TICKER -->
+<div class="cp-ticker">
+<span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">{{tickerSummary}}</span>
+<div class="cp-ticker-track" aria-hidden="true"><sc-for list="{{ticker}}" as="r" hint-placeholder-count="10"><span class="cp-ticker-item"><i></i><b>{{r.date}}</b><span>{{r.race}}</span><b>{{r.open}}</b></span></sc-for></div>
 </div>
 
 <!-- TICKET SLIDESHOW -->
@@ -76,7 +85,7 @@ a:hover{opacity:.8}
 <div style="font-family:'Instrument Serif',serif;font-size:28px;line-height:1.05">{{t.name}}</div>
 <div style="margin-top:4px;font-size:14px;color:#3A3A3A">{{t.line}}</div>
 <div style="margin-top:10px;font-family:'Instrument Serif',serif;font-size:17px;line-height:1.15;color:#111111">{{t.trait}}</div>
-<div style="margin-top:12px;display:flex;gap:7px;align-items:baseline;font-size:13px"><span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#3D6B52;flex:0 0 auto"></span><span style="font-weight:600">{{t.goal}}</span><span style="color:#6E6E6E">&middot; {{t.race}}</span></div>
+<div style="margin-top:12px;display:flex;gap:7px;align-items:baseline;font-size:13px"><span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#3D6B52;flex:0 0 auto"></span><span style="min-width:0"><span style="font-weight:600;display:block">{{t.goal}}</span><span style="color:#6E6E6E;display:block">{{t.race}}</span></span></div>
 </div>
 </div>
 </sc-for>
@@ -95,7 +104,7 @@ a:hover{opacity:.8}
 <div style="font-family:'Instrument Serif',serif;font-size:28px;line-height:1.05">{{t.name}}</div>
 <div style="margin-top:4px;font-size:14px;color:#3A3A3A">{{t.line}}</div>
 <div style="margin-top:10px;font-family:'Instrument Serif',serif;font-size:17px;line-height:1.15;color:#111111">{{t.trait}}</div>
-<div style="margin-top:12px;display:flex;gap:7px;align-items:baseline;font-size:13px"><span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#3D6B52;flex:0 0 auto"></span><span style="font-weight:600">{{t.goal}}</span><span style="color:#6E6E6E">&middot; {{t.race}}</span></div>
+<div style="margin-top:12px;display:flex;gap:7px;align-items:baseline;font-size:13px"><span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#3D6B52;flex:0 0 auto"></span><span style="min-width:0"><span style="font-weight:600;display:block">{{t.goal}}</span><span style="color:#6E6E6E;display:block">{{t.race}}</span></span></div>
 </div>
 </div>
 </sc-for>
@@ -111,7 +120,7 @@ a:hover{opacity:.8}
 <div style="max-width:1200px;margin:0 auto;padding:112px 24px;box-sizing:border-box">
 <div style="font-weight:600;font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:#A3A3A3">How it works</div>
 <h2 style="margin:18px 0 0;font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(42px,5.6vw,76px);line-height:1;letter-spacing:-.02em;max-width:860px">Show who you are, not just how many follow you.</h2>
-<div style="margin-top:64px;display:flex;flex-wrap:wrap;gap:36px">
+<div class="reveal" style="margin-top:64px;display:flex;flex-wrap:wrap;gap:36px">
 <div style="flex:1 1 240px;min-width:0;border-top:1px solid #9DB1A4;padding-top:22px">
 <div style="font-family:'Instrument Serif',serif;font-size:44px;line-height:1;color:#A3A3A3">1</div>
 <h3 style="margin:14px 0 0;font-size:21px;font-weight:700">Build your profile</h3>
@@ -145,7 +154,7 @@ a:hover{opacity:.8}
 <p style="margin:26px 0 0;max-width:520px;color:#3A3A3A">A local business does not need the biggest name. It needs a credible athlete whose content, community and location fit. Every recommendation on Common Pace comes with the reasons behind it, so you can see why you were matched.</p>
 </div>
 <div style="flex:1 1 440px;min-width:0;display:flex;justify-content:center">
-<div style="width:100%;max-width:480px;background:#F4F4F2;color:#111111;border-radius:24px;padding:36px;box-sizing:border-box">
+<div class="reveal" style="width:100%;max-width:480px;background:#F4F4F2;color:#111111;border-radius:24px;padding:36px;box-sizing:border-box">
 <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between">
 <div style="font-family:'Instrument Serif',serif;font-size:32px">Why this match</div>
 <span style="border:1px solid #9DB1A4;color:#6E6E6E;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase">Example</span>
@@ -167,7 +176,7 @@ a:hover{opacity:.8}
 <div style="background:#F4F4F2">
 <div style="max-width:1200px;margin:0 auto;padding:104px 24px;box-sizing:border-box">
 <h2 style="margin:0;max-width:800px;font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(40px,5vw,66px);line-height:1;letter-spacing:-.02em">Every number says where it came from.</h2>
-<div style="margin-top:52px;display:flex;flex-wrap:wrap;gap:20px">
+<div class="reveal" style="margin-top:52px;display:flex;flex-wrap:wrap;gap:20px">
 <div style="flex:1 1 240px;min-width:0;background:#FFFFFF;border-radius:16px;padding:28px;box-sizing:border-box">
 <div style="font-size:20px;font-weight:700">Verified</div>
 <p style="margin:8px 0 0;font-size:16px;color:#3A3A3A">Checked against a connected source.</p>
@@ -193,7 +202,7 @@ a:hover{opacity:.8}
 <div style="max-width:1200px;margin:0 auto;padding:112px 24px;box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:40px">
 <div style="flex:1 1 520px;min-width:0">
 <div style="font-weight:600;font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:#6E6E6E">For businesses</div>
-<h2 style="margin:18px 0 0;max-width:760px;font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(38px,4.8vw,62px);line-height:1.02;letter-spacing:-.02em">Describe the athlete you want. Get a shortlist you can trust.</h2>
+<h2 class="reveal" style="margin:18px 0 0;max-width:760px;font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(38px,4.8vw,62px);line-height:1.02;letter-spacing:-.02em">Describe the athlete you want. Get a shortlist you can trust.</h2>
 <p style="margin:22px 0 0;max-width:620px;color:#3A3A3A">Tell us your goal in plain English, set a budget, and compare athletes with clear reasons for every recommendation. Built for small local businesses and larger brands alike.</p>
 </div>
 <a href="Auth.dc.html?as=business" style="background:#111111;color:#FFFFFF;padding:16px 32px;border-radius:999px;font-weight:600;font-size:18px">Start a campaign</a>
@@ -203,7 +212,7 @@ a:hover{opacity:.8}
 <!-- FINAL CTA -->
 <div id="join" style="background:#F4F4F2;color:#111111">
 <div style="max-width:1200px;margin:0 auto;padding:112px 24px;box-sizing:border-box;text-align:center">
-<h2 style="margin:0 auto;max-width:900px;font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(48px,7vw,100px);line-height:.96;letter-spacing:-.025em">Your next partner is looking for someone like you.</h2>
+<h2 class="reveal" style="margin:0 auto;max-width:900px;font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(48px,7vw,100px);line-height:.96;letter-spacing:-.025em">Your next partner is looking for someone like you.</h2>
 <div style="margin-top:40px">
 <a href="Auth.dc.html" style="display:inline-block;background:#111111;color:#FFFFFF;padding:18px 38px;border-radius:999px;font-weight:600;font-size:19px">Create your athlete profile</a>
 </div>
@@ -234,7 +243,12 @@ renderVals() {
 const A = (window.CP_DATA && window.CP_DATA.athletes) || [];
 const pick = (i) => { const a = A[i % (A.length || 1)] || {}; return { n: a.bib || String(i + 1).padStart(4, '0'), tone: i % 2 === 0 ? '#9DB1A4' : '#C9D6CD', photo: a.photo || '', name: a.name || '[Athlete name]', line: (a.findSport === 'Trail' ? 'Trail' : 'Running') + ' \u00b7 ' + (a.area || '[City]'), trait: a.apart && a.apart[0] ? a.apart[0].t : '', goal: a.findGoal || '[Goal]', race: a.offer ? a.offer.race : '[Race]' }; };
 const tickets = Array.from({ length: 20 }, (_, i) => pick(i));
-return { tickets };
+const MON = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+const byRace = {}; A.forEach((a) => (a.races || []).forEach((x) => { const k = x.date + '|' + x.name; byRace[k] = (byRace[k] || 0) + 1; }));
+const races = Object.keys(byRace).sort().map((k) => { const [d, name] = k.split('|'); const n = byRace[k]; return { date: MON[+d.slice(5, 7) - 1] + ' ' + (+d.slice(8, 10)), race: name, open: n + (n === 1 ? ' open goal' : ' open goals') }; });
+const ticker = races.concat(races);
+const tickerSummary = 'Upcoming races: ' + races.map((x) => x.date + ', ' + x.race + ', ' + x.open).join('; ') + '.';
+return { tickets, ticker, tickerSummary };
 }
 }
 </script>

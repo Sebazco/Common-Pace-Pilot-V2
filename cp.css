@@ -1,0 +1,87 @@
+/* Common Pace: shared style layer, loaded by every screen after its own styles.
+   Race-day type for numbers, smooth page changes, calm motion, one green accent. */
+
+/* Page changes fade, and an athlete's photo flows from the search card into their Season page.
+   Browsers without view transitions just navigate as usual. */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: cp-vt-out .22s ease-in both; }
+::view-transition-new(root) { animation: cp-vt-in .32s ease-out both; }
+::view-transition-group(*) { animation-duration: .38s; animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
+@keyframes cp-vt-out { to { opacity: 0; } }
+@keyframes cp-vt-in { from { opacity: 0; transform: translateY(8px); } }
+
+/* One accent, used the same way everywhere */
+::selection { background: #3D6B52; color: #FFFFFF; }
+:focus-visible { outline: 2px solid #3D6B52; outline-offset: 3px; }
+html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+
+/* Race-day type: bib numbers, chip times, dates and small labels, like a real race bib and results board */
+html body .clock,
+html body .bibno,
+html body .racefig { font-family: 'Barlow Condensed', 'Hanken Grotesk', system-ui, sans-serif; font-variant-numeric: tabular-nums; letter-spacing: .01em; font-weight: 600; }
+html body .bibmini { border-radius: 8px; padding: 3px 10px 2px; gap: 7px; }
+html body .bibmini span:first-child { font-family: 'Barlow Condensed', 'Hanken Grotesk', system-ui, sans-serif; font-size: 11px; letter-spacing: .14em; }
+html body .bibmini span:last-child { font-family: 'Barlow Condensed', 'Hanken Grotesk', system-ui, sans-serif; font-weight: 700; font-size: 21px; letter-spacing: .02em; line-height: 1.1; }
+html body .stat .k,
+html body .eb,
+html body .racelabel { font-family: 'Barlow Condensed', 'Hanken Grotesk', system-ui, sans-serif; font-weight: 600; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; }
+html body .stat .v.clock { font-size: 26px; line-height: 1.1; }
+
+/* Frosted header that stays put while you scroll */
+.sc-host:has(> .tn-root) { position: sticky; top: 0; z-index: 50; }
+.tn-root { -webkit-backdrop-filter: saturate(180%) blur(16px); backdrop-filter: saturate(180%) blur(16px); }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .tn-root { background: #FFFFFF !important; } }
+
+/* Buttons respond to touch and hover, gently */
+html body .btn, html body .btn2, html body .btnw { transition: transform .16s ease, background-color .16s ease, box-shadow .16s ease; }
+html body .btn:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(17, 17, 17, .18); }
+html body .btn2:hover { background: #F4F4F2; }
+html body .btn:active, html body .btn2:active { transform: scale(.98); box-shadow: none; }
+
+/* Sections ease in as they scroll into view, where the browser supports it. Content is visible without it. */
+@keyframes cp-reveal { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal { animation: cp-reveal linear both; animation-timeline: view(); animation-range: entry 0% cover 28%; }
+  }
+}
+
+/* A fine film grain for photo heroes */
+.grain { isolation: isolate; }
+.grain::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 1; opacity: .16; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.grain > :not([aria-hidden]) { position: relative; z-index: 2; }
+
+/* Photos settle in softly */
+@keyframes cp-photo { from { opacity: .001; } to { opacity: 1; } }
+@media (prefers-reduced-motion: no-preference) {
+  [role="img"][aria-label] { animation: cp-photo .5s ease-out both; }
+}
+
+/* Everyone who asks for less motion gets none */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+  html body .btn, html body .btn2, html body .btnw { transition: none; }
+  html body .btn:hover { transform: none; }
+}
+
+/* Course progress: a thin line across the top fills as you scroll down the page, like a course map */
+.cp-course { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 70; pointer-events: none; display: none; }
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .cp-course { display: block; background: #3D6B52; transform-origin: 0 50%; animation: cp-course linear both; animation-timeline: scroll(root); }
+  }
+}
+@keyframes cp-course { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* Results-board ticker */
+.cp-ticker { overflow: hidden; background: #111111; color: #FFFFFF; }
+.cp-ticker-track { display: flex; width: max-content; animation: cp-ticker 48s linear infinite; }
+.cp-ticker:hover .cp-ticker-track { animation-play-state: paused; }
+.cp-ticker-item { display: inline-flex; align-items: center; gap: 12px; padding: 14px 28px; white-space: nowrap; font-family: 'Barlow Condensed', 'Hanken Grotesk', system-ui, sans-serif; font-weight: 600; font-size: 17px; letter-spacing: .1em; text-transform: uppercase; }
+.cp-ticker-item b { font-weight: 700; color: #FFFFFF; }
+.cp-ticker-item span { color: rgba(255, 255, 255, .62); }
+.cp-ticker-item i { width: 8px; height: 8px; border-radius: 50%; background: #3D6B52; box-shadow: 0 0 0 3px rgba(61, 107, 82, .35); }
+@keyframes cp-ticker { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .cp-ticker { overflow-x: auto; } .cp-ticker-track { animation: none; } }
